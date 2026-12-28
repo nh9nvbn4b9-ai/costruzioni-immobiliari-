@@ -108,7 +108,7 @@ def archglass(name, tint='#f2f7f8', refl=1.0):
     """Vetro architettonico: trasparente per la luce, riflessi Fresnel."""
     m, nt, b = nt_new(name); nt.nodes.remove(b); out = next(n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL')
     t = node(nt, 'ShaderNodeBsdfTransparent'); t.inputs[0].default_value = srgb(tint); g = node(nt, 'ShaderNodeBsdfGlossy'); g.inputs['Roughness'].default_value = 0
-    f = node(nt, 'ShaderNodeFresnel'); f.inputs[0].default_value = 1.45; mx = node(nt, 'ShaderNodeMixShader')
+    f = node(nt, 'ShaderNodeFresnel'); ge = node(nt, 'ShaderNodeNewGeometry'); io = node(nt, 'ShaderNodeMapRange'); io.inputs['To Min'].default_value = 1.45; io.inputs['To Max'].default_value = 1/1.45; link(nt, ge.outputs['Backfacing'], io.inputs[0]); link(nt, io.outputs[0], f.inputs[0]); mx = node(nt, 'ShaderNodeMixShader')
     mm = node(nt, 'ShaderNodeMath', operation='MULTIPLY'); mm.inputs[1].default_value = refl; link(nt, f.outputs[0], mm.inputs[0])
     link(nt, mm.outputs[0], mx.inputs[0]); link(nt, t.outputs[0], mx.inputs[1]); link(nt, g.outputs[0], mx.inputs[2]); link(nt, mx.outputs[0], out.inputs[0]); return m
 
@@ -173,8 +173,8 @@ def aim(cam, loc, look, roll=0):
     cam.location = loc; q = (Vector(look)-Vector(loc)).to_track_quat('-Z', 'Y'); cam.rotation_euler = (q @ __import__('mathutils').Quaternion((0, 0, 1), roll)).to_euler()
 def setup(w, h, spp=48, bounces=6, view='AgX', look='AgX - Medium High Contrast', exposure=0):
     s = bpy.context.scene; s.render.engine = 'CYCLES'; c = s.cycles; c.device = 'CPU'; c.samples = spp; c.use_adaptive_sampling = True; c.adaptive_threshold = .03
-    c.use_denoising = True; c.denoiser = 'OPENIMAGEDENOISE'; c.max_bounces = bounces; c.diffuse_bounces = 3; c.glossy_bounces = 4; c.transmission_bounces = 6; c.transparent_max_bounces = 12
-    c.sample_clamp_indirect = 4; c.caustics_reflective = False; c.caustics_refractive = False; c.blur_glossy = 1; c.use_light_tree = True
+    c.use_denoising = True; c.denoiser = 'OPENIMAGEDENOISE'; c.max_bounces = min(bounces, 5); c.diffuse_bounces = 2; c.glossy_bounces = 3; c.transmission_bounces = 3; c.transparent_max_bounces = 10
+    c.sample_clamp_indirect = 4; c.caustics_reflective = False; c.caustics_refractive = False; c.blur_glossy = 1; c.use_light_tree = False
     s.render.resolution_x = w; s.render.resolution_y = h; s.render.resolution_percentage = 100; s.render.fps = 24; s.render.use_persistent_data = True
     s.view_settings.view_transform = view; s.view_settings.look = look; s.view_settings.exposure = exposure; s.render.image_settings.file_format = 'JPEG'; s.render.image_settings.quality = 96
 def shoot(path, frame=None):

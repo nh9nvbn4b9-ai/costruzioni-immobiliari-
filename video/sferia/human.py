@@ -103,6 +103,8 @@ def hair(h, X=None, n=9000, length=.34, col='#2a1910', seed=1, tie=False):
                 dd = Vector(q)-lo; ins = dd.dot(no) < 0; off = lay*(1+.7*t)+(.016 if q[2] < hd.z-.06 else 0)
                 if ins or dd.length < off: q = np.array(lo+no*off)
             st.append(q.copy())
+        Z = np.array(st); fr_ = (Z[:, 2] < top-.075) & (Z[:, 2] > hd.z-.03) & (Z[:, 1] < c[1]-.035)   # niente ciocche davanti al viso
+        if fr_.any(): continue
         pts.append(st)
     A = np.array(pts); 
     if X: A = (np.c_[A.reshape(-1, 3), np.ones(A.shape[0]*A.shape[1])] @ np.array(X).T)[:, :3]

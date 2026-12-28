@@ -50,7 +50,7 @@ def run(k, W, H_, spp, out, a, b, st, SC):
             h = human.Human(); X = Matrix.Translation((0, -.42, -.30)); h.rot('spine03', (1, 0, 0), 5); h.rot('neck01', (1, 0, 0), -3)
             for s, q in (('L', 1), ('R', -1)): h.reach(s, (q*.17, -.66, 1.10), (q*.6, .4, -1)); h.hand(s, (-q*.15, -1, -.12), (0, 0, -1)); [h.curl(s, j, (12, 18, 10)) for j in (2, 3, 4, 5)]
             for q in (('upperleg01.L', 'lowerleg01.L'), ('upperleg01.R', 'lowerleg01.R')): h.point(q[0], q[1], (.08 if q[0][-1] == 'L' else -.08, -1, -.05)); h.point(q[1], 'foot.'+q[0][-1], (0, .1, -1))
-            human.body(h, X, 'wool'); human.hair(h, X, 16000, .30); M = pbr('sedia', '#8a5a34', .45, coat=.2); cushion(-.27, -.18, .42, .27, .2, .52, 'sedia', .2); box(-.25, .10, .5, .25, .15, .92, 'sedia', .02, 4); cyl(0, 0, .05, .43, .03, 'black')
+            human.body(h, X, 'maglione'); human.hair(h, X, 16000, .30); M = pbr('sedia', '#8a5a34', .45, coat=.2); cushion(-.27, -.18, .42, .27, .2, .52, 'sedia', .2); box(-.25, .10, .5, .25, .15, .92, 'sedia', .02, 4); cyl(0, 0, .05, .43, .03, 'black')
             cam = camera(40, 1.6, 1.6); foc = 18/(36/2)  # riempimento: altezza schermo = fotogramma
             fd = lambda le: mh*.985*le/36
             keys(cam, lambda t: ((lerp(.50, 0, ease(t/1.8)), lerp(1.25, my+fd(44), ease((t+.15)/2.2)), lerp(1.47, mz, ease((t+.1)/1.6))), (lerp(-.02, 0, ease(t/1.5)), my, lerp(1.10, mz, ease(t/1.5))), 44, 0, lerp(2.4, fd(44), ease((t+.15)/2.2))))
@@ -62,14 +62,14 @@ def run(k, W, H_, spp, out, a, b, st, SC):
         for m, e in (('glow', 5), ('glowsoft', 1.6)): next(x for x in MATS[m].node_tree.nodes if x.type == 'BSDF_PRINCIPLED').inputs['Emission Strength'].default_value = e
         h = human.Human(); pc = Vector((.10, -.36, 1.38)); nn = Vector((-.1, .86, .5)).normalized(); uu = Vector((0, -.5, .86)); uu = (uu-nn*uu.dot(nn)).normalized(); X = Matrix.Translation(pc) @ Matrix((uu.cross(nn), uu, nn)).transposed().to_4x4()
         h.rot('neck02', (1, 0, 0), 10); human.grip(h, X); h.point('upperarm01.R', 'lowerarm01.R', (-.22, .05, -1)); h.point('lowerarm01.R', 'wrist.R', (-.05, -.18, -1)); W_ = Matrix.Translation((7.0, 1.15, 0)) @ Matrix.Rotation(-.9, 4, 'Z')
-        human.body(h, W_, 'linen'); human.eyes(h, W_); human.hair(h, W_, 14000, .32); phone.phone(W_ @ X, phone.screen('ps', f'{SC}/seq_s3b/0001.jpg', 3.2, 0)); hd = W_ @ h.H('head'); cam = camera(70, 1.8, 2)
+        human.body(h, W_, 'maglione'); human.eyes(h, W_); human.hair(h, W_, 14000, .32); phone.phone(W_ @ X, phone.screen('ps', f'{SC}/seq_s3b/0001.jpg', 3.2, 0)); hd = W_ @ h.H('head'); cam = camera(70, 1.8, 2)
         area(W_ @ (pc+nn*.02), hd+Vector((0, 0, .06)), .07, .14, .3, (1, .86, .66)); area(hd+Vector((-2.2, 1.6, 1)), hd, 1, 1.4, 2.5, (1, .78, .55)); c0 = hd+(W_.to_3x3() @ Vector((0, -.20, -.03)))
         side = (W_.to_3x3() @ Vector((-1, -.12, 0))).normalized(); f0 = W_.to_3x3() @ Vector((0, -1, 0))
         keys(cam, lambda t: (c0+side*lerp(1.95, 1.6, ease((t+.6)/3.4))+f0*lerp(-.30, .05, ease((t+.6)/3.4))+Vector((0, 0, .02)), c0, 72, 0, lerp(1.92, 1.58, ease((t+.6)/3.4))))
     elif k == 's3b':
         attico.build(('living', 'terrace'), sky=1.0); [l.id_data.__setattr__('energy', l.energy*.5) for l in bpy.data.lights]
         h = human.Human(); X = Matrix.Translation((.02, -.44, 1.36)) @ Matrix((Vector((-1, 0, 0)), Vector((0, -.26, .966)), Vector((0, .966, .26)))).transposed().to_4x4(); h.rot('neck01', (1, 0, 0), 6)
-        human.grip(h, X); W_ = Matrix.Translation((5.6, 7.7, 0)); human.body(h, W_, 'linen', 2); bpy.data.objects['corpo'].visible_camera = True; phone.phone(W_ @ X, phone.screen('ps', f'{SC}/seq_s3b/0001.jpg', 1.5, n+4)); c = (W_ @ X).translation; nn = (W_ @ X).to_3x3().col[2]; r = (W_ @ X).to_3x3().col[0]
+        human.grip(h, X); W_ = Matrix.Translation((5.6, 7.7, 0)); human.body(h, W_, 'maglione', 2); bpy.data.objects['corpo'].visible_camera = True; phone.phone(W_ @ X, phone.screen('ps', f'{SC}/seq_s3b/0001.jpg', 1.5, n+4)); c = (W_ @ X).translation; nn = (W_ @ X).to_3x3().col[2]; r = (W_ @ X).to_3x3().col[0]
         cam = camera(50, 2.2, .3); cam.data.clip_start = .12; area(c+nn*.5+r*-.5+Vector((0, 0, .25)), c, .5, .5, 3.2, (1, .85, .68)); area(c-nn*.3+r*.45, c, .3, .5, 5, (1, .6, .3)); area(c-nn*.25-r*.4, c, .3, .5, 3.5, (.55, .7, 1))
         keys(cam, lambda t: (c+nn*lerp(.345, .265, ease((t+.3)/4.3))+r*lerp(.085, -.03, ease((t+.3)/4.3))+Vector((0, 0, lerp(.02, .005, t/4))), c+r*.004-Vector((0, 0, lerp(.006, 0, t/4))), 50, lerp(-.05, .015, ease(t/4)), lerp(.345, .265, ease((t+.3)/4.3))))
     elif k == 's3c':

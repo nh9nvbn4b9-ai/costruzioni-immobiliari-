@@ -14,7 +14,8 @@ def materials():
     P('boucle', 'boucle', lambda: fabric('boucle', '#d8d0c3', '#efe9df', 190, .9), size=.5, tint='#fff6ea')
     marble('marble', '#eceae6', '#a39a8c', .55); marble('dark', '#17181b', '#6e5a3c', .4, .1)
     fabric('wool', '#4a443e', '#635b52', 160, .8); fabric('ochre', '#8f6a35', '#a87f45'); fabric('navy', '#1c2740', '#27344f'); fabric('linen', '#ddd6ca', '#f2ede4', 420, .25)
-    fabric('rug', '#b9ae9f', '#d5ccbf', 90, 1); pbr('ceil', '#cfc8bd', .9); pbr('black', '#0d0d0f', .35, .2); pbr('brass', '#c9a15a', .22, 1); pbr('steel', '#b9bcc0', .25, 1); pbr('ceramic', '#f3f0ea', .12, coat=.5)
+    fabric('rug', '#c0b6a8', '#cbc1b3', 90, 1); pbr('ceil', '#cfc8bd', .9); pbr('black', '#0d0d0f', .35, .2); pbr('brass', '#c9a15a', .22, 1); pbr('steel', '#b9bcc0', .25, 1); pbr('ceramic', '#f3f0ea', .12, coat=.5)
+    fabric('maglione', '#131b2e', '#1d2840', 210, 1.0, .8)
     pbr('glow', '#ffffff', emit='#ffd9a3', es=14); pbr('glowsoft', '#ffffff', emit='#ffcf94', es=5); pbr('fire', '#ffffff', emit='#ff8a2b', es=22)
     archglass('glass'); archglass('rail', '#eaf3f3'); pbr('leaf', '#2c4a22', .45, coat=.15); pbr('leaf2', '#4b6b33', .45); pbr('trunk', '#5a4634', .9); pbr('soil', '#1b1410', 1)
     m, nt, b = nt_new('art'); v = coords(nt, (1, .35, .5)); link(nt, ramp(nt, noise(nt, v, 1.1, 9, .55, 2.5), [(.3, '#0f1a2e'), (.45, '#24406a'), (.52, '#e3bc69'), (.58, '#e9dfcf'), (.75, '#c9b79d')]), b.inputs['Base Color']); b.inputs['Roughness'].default_value = .7
