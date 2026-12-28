@@ -57,7 +57,7 @@ def finale(t):
         x, y = (a+.012*math.sin(t*.7+e*9))*W, ((b-t*.012*(.4+d)) % 1)*H; r = 1.2+3.2*c**3; o = .10+.35*(.5+.5*math.sin(t*(1+d)+e*20))*c; cv2.circle(f, (int(x), int(y)), int(r*2), tuple(float(q) for q in f[int(y) % H, int(x) % W]+np.array([95, 170, 215])*o*.55), -1, cv2.LINE_AA)
     p0 = CUT['s5']; 
     if t < HIT_LOGO+.05:
-        u = ease((t-p0)/2.1); R = 1500*(1-u)+330*u; c = ease((t-(HIT_LOGO-.62))/.62); R = R*(1-c)+58*c; cy = H/2*(1-u)+CY*u; zo = 1.0*(1-u)+1.32*u
+        u = ease((t-p0)/2.1); R = 980*(1-u)+330*u; c = ease((t-(HIT_LOGO-.62))/.62); R = R*(1-c)+58*c; cy = H/2*(1-u)+CY*u; zo = 1.0*(1-u)+1.32*u
         im, r = tour.planet('living', SC, W, H, max(R, 40)*1.0, 40+(t-p0)*38+c*120, 0, zo); M = np.float32([[1, 0, 0], [0, 1, cy-H/2]]); im = cv2.warpAffine(im, M, (W, H), borderMode=cv2.BORDER_REFLECT).astype(np.float32); r = cv2.warpAffine(r.astype(np.float32), M, (W, H), borderMode=cv2.BORDER_REPLICATE)
         ed = 1.0+2.2*(1-u)**2*1.0; pr = max(R, 40); al = np.clip((ed-r)*pr/2.0, 0, 1); sh = np.where(r < ed, 1-.55*u*np.clip(r/ed, 0, 1)**5, 1); rim = np.exp(-((r-ed)*pr/14)**2)*u; halo = np.exp(-np.clip(r-ed, 0, 9)*pr/110)*(r >= ed)*.5*u
         f = f*(1-al[..., None])+im*(sh*al)[..., None]*(1+1.2*c); f += (rim*.75+halo*.42)[..., None]*np.array([95, 175, 230], np.float32)
