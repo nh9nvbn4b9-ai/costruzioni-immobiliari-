@@ -13,4 +13,4 @@ if 'mon' in what:
     for i in range(NF['s2']+4): t = CUT['s2']+i/FPS; f = tour.persp('living', SC, 1920, 1080, *tour.view('living', t)); cv2.imwrite(f'{d}/{i+1:04d}.jpg', (f*(1-a)+u[..., :3]*a).astype(np.uint8), [1, 95])
 if 'thumbs' in what:
     import cv2, tour
-    for k, n, v in (('living', 'living', (8, 8, 78)), ('kitchen', 'kitchen', (118, -6, 80)), ('bed', 'bed', (24, -8, 72)), ('bath', 'bath', (-148, -9, 72))): cv2.imwrite(f'{HERE}/ui/img/{n}.jpg', tour.persp(k, SC, 960, 600, *v), [1, 93])
+    for k, n, v in (('living', 'living', (-66, -5, 74)), ('kitchen', 'kitchen', (118, -6, 80)), ('bed', 'bed', (24, -8, 72)), ('bath', 'bath', (-148, -9, 72))): cv2.imwrite(f'{HERE}/ui/img/{n}.jpg', tour.persp(k, SC, 960, 600, *v), [1, 93])

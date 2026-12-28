@@ -66,14 +66,17 @@ def skin(name='skin', tone=('#a07660', '#bd937a')):
     m, nt, b = nt_new(name); v = coords(nt); n = noise(nt, v, 38, 6); link(nt, ramp(nt, n, [(.3, tone[0]), (.7, tone[1])]), b.inputs['Base Color'])
     I = b.inputs; I['Subsurface Weight'].default_value = .35; I['Subsurface Radius'].default_value = (1, .5, .33); I['Subsurface Scale'].default_value = .0035; I['Coat Weight'].default_value = .06
     vo = node(nt, 'ShaderNodeTexVoronoi'); vo.inputs['Scale'].default_value = 900; link(nt, v, vo.inputs['Vector']); rrough(nt, b, noise(nt, v, 120, 4), .38, .6); bump(nt, b, vo.outputs[0], .12, .0006); return m
-def body(h, X=None, sweater='wool', sub=1):
+def body(h, X=None, sweater='wool', sub=1, solo_braccio=False, pants=None):
+    arm = lambda p: not solo_braccio or p[0] > h.h0['lowerarm01.L'].x-.05
     if 'skin' not in MATS: skin()
-    o = h.mesh('body', 'skin', name='corpo', X=X, sub=sub)
+    o = h.mesh('body', 'skin', arm if solo_braccio else None, 'corpo', X, sub)
     # maglia: la calzamaglia di supporto, gonfiata e con pieghe
     wr = h.h0['wrist.L']; zn = h.h0['neck01'].z
-    def keep(p): return p[2] > .75 and p[2] < zn+.035 and not (abs(p[0]) > .3 and (Vector((abs(p[0]), p[1], p[2]))-h.h0['lowerarm01.L']).dot((wr-h.h0['lowerarm01.L']).normalized()) > (wr-h.h0['lowerarm01.L']).length*.93)
+    def keep(p): return arm(p) and p[2] > .75 and p[2] < zn+.035 and not (abs(p[0]) > .3 and (Vector((abs(p[0]), p[1], p[2]))-h.h0['lowerarm01.L']).dot((wr-h.h0['lowerarm01.L']).normalized()) > (wr-h.h0['lowerarm01.L']).length*.93)
     s = h.mesh('helper-tights', sweater, keep, 'maglia', X, 2); d = s.modifiers.new('d', 'DISPLACE'); d.strength = .014; d.mid_level = 0
     t = bpy.data.textures.new('pieghe', 'CLOUDS'); t.noise_scale = .11; t.noise_depth = 2; e = s.modifiers.new('e', 'DISPLACE'); e.texture = t; e.strength = .028; e.mid_level = .5; e.texture_coords = 'GLOBAL'; so = s.modifiers.new('so', 'SOLIDIFY'); so.thickness = .005; so.offset = 1
+    if pants:
+        q = h.mesh('helper-tights', pants, lambda p: .09 < p[2] < .98 and abs(p[0]) < .3, 'pantaloni', X, 1); d = q.modifiers.new('d', 'DISPLACE'); d.strength = .009; d.mid_level = 0
     return o, s
 def eyes(h, X=None):
     if 'eye' not in MATS: pbr('eye', '#5b4a3e', .08, coat=1)
@@ -113,9 +116,13 @@ def hair(h, X=None, n=9000, length=.34, col='#2a1910', seed=1, tie=False):
     ma = bpy.data.materials.new('hair'); ma.use_nodes = True; nt = ma.node_tree; hb = node(nt, 'ShaderNodeBsdfHairPrincipled'); hb.parametrization = 'COLOR'; hb.inputs['Color'].default_value = srgb(col); hb.inputs['Roughness'].default_value = .28; hb.inputs['Radial Roughness'].default_value = .4
     if 'Random Roughness' in hb.inputs: hb.inputs['Random Roughness'].default_value = .2
     link(nt, hb.outputs[0], next(x for x in nt.nodes if x.type == 'OUTPUT_MATERIAL').inputs[0]); o = bpy.data.objects.new('capelli', cv); o.data.materials.append(ma); add(o); return o
-def grip(h, X, side='L'):
-    """La mano sinistra regge il telefono (matrice X, schermo verso +Z locale)."""
-    R = X.to_3x3(); r, u, n = R.col[0], R.col[1], R.col[2]; c = X.translation; k = 1 if side == 'L' else -1
-    f = (r*(.62*k)+u*.78).normalized(); w = c-r*(.026*k)-u*.098-n*.034
-    h.reach(side, w, Vector((.5*k, .3, -1))); h.hand(side, f, n)
-    for q, d in ((2, (-4, 8, 6)), (3, (22, 44, 34)), (4, (27, 46, 34)), (5, (30, 46, 34))): h.curl(side, q, d)
+GRIP = [-0.0176, -0.0707, -0.0353, 0.6203, -0.1356, 0.0443, -0.4585, -0.0042, 0.6782, -0.0363, 0.1402, 1.0525, 0.0123, 0.5117, 0.9345, 0.1078, 1.2719, 0.2519, -1.0226, 1.1673, 0.4427, 0.9803, 1.4702]   # presa ottimizzata: nessuna compenetrazione, polpastrelli sui bordi
+def grip(h, X, side='L', pole=(.5, .3, -1)):
+    """La mano sinistra regge il telefono (matrice X, schermo verso +Z locale): pollice lungo il lato, dita sull'altro."""
+    p = GRIP; R = X.to_3x3(); r, u, n = R.col[0], R.col[1], R.col[2]; f = r*math.sin(p[3])+u*math.cos(p[3])+n*p[4]
+    h.reach('L', X @ Vector(p[:3]), Vector(pole)); h.hand('L', f, n+r*p[5]); fr, nr = h.hframe('L'); ax = fr.cross(nr); D_ = lambda b: (h.T(b)-h.H(b)).normalized()
+    for k in range(2, 6):
+        s, a, b = p[3*k:3*k+3]; h.apply(f'finger{k}-1.L', Q(nr, s)); e = D_(f'finger{k}-1.L').cross(nr).normalized()
+        for j, d in enumerate((a, b, b*.6)): h.apply(f'finger{k}-{j+1}.L', Q(e, d))
+    h.apply('finger1-1.L', Q(fr, p[18]) @ Q(nr, p[19]) @ Q(ax, p[20])); e = D_('finger1-1.L').cross(r).normalized()
+    for j in (2, 3): h.apply(f'finger1-{j}.L', Q(e, p[19+j]))
