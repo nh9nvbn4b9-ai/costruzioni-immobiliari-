@@ -64,11 +64,26 @@ for m in (74, 78, 81, 86): put(wet, pluck(m, 3, .5), HIT_LOGO, .15)
 put(wet, pluck(86, 3, .3), 37.6, .12); put(wet, pluck(90, 3, .3), 37.75, .1)
 # voce
 vo = np.zeros(N)
+SLOT = dict(a1=5.45, b1=7.2, c1=1.3, c2=8.7, d1=5.0, e1=2.9, e2=1.35, e3=4.7)   # spazio massimo di ogni battuta
+def adatta(y, k):
+    """Accorcia solo le pause interne; se non basta, tempo leggermente piu' svelto senza cambiare il tono."""
+    e = np.sqrt(np.convolve(y**2, np.ones(960)/960, 'same')) < .012; z = np.flatnonzero(np.diff(np.r_[0, e, 0])); G = [(u, v) for u, v in zip(z[::2], z[1::2]) if v-u > .24*SR and u > 0 and v < len(y)-1]
+    ov = len(y)-SLOT[k]*SR; tot = sum(v-u-.24*SR for u, v in G)
+    if ov > 0 and tot > 0:
+        q = min(1, ov/tot); o = []; p = 0; f = 480
+        for u, v in G: c = int((v-u-.24*SR)*q); m = (u+v)//2; o.append(y[p:m-c//2]); p = m-c//2+c
+        o.append(y[p:]); r = o[0]
+        for x in o[1:]: w = np.linspace(0, 1, f); r = np.r_[r[:-f], r[-f:]*(1-w)+x[:f]*w, x[f:]]
+        y = r
+    t = len(y)/SR/SLOT[k]
+    if t > 1.005:
+        import subprocess; y = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f64le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', f'rubberband=tempo={t:.4f}:pitchq=quality:formant=preserved', '-f', 'f64le', '-'], input=y.astype(np.float64).tobytes(), capture_output=True, check=True).stdout, np.float64)
+    return y, max(1, t)
 for k, at in VO.items():
-    r, y = wavfile.read(f'{sys.argv[1]}/vo_{k}.wav'); y = resample_poly(y/32768, SR, r) if SR % r else y/32768
-    i = int(at*SR); y = y[:N-i]; y = y/np.sqrt(np.mean(y[abs(y) > .03]**2))*.13; vo[i:i+len(y)] += y; print(k, at, '->', round(at+len(y)/SR, 2))
-vo = filt(vo, 65, 'high'); vo += .32*filt(vo, [90, 210], 'band', 1)+.22*filt(vo, [2800, 6500], 'band', 1)-.12*filt(vo, [350, 650], 'band', 1)
-env = np.sqrt(np.maximum(1e-9, filt(vo**2, 12, o=1))); vo *= (np.maximum(env, .06)/.06)**-.38*1.55
+    r, y = wavfile.read(f'{sys.argv[1]}/vo_{k}.wav'); y = resample_poly(y/32768, SR, r) if SR % r else resample_poly(y/32768, SR//r, 1)
+    y, t = adatta(y, k); i = int(at*SR); y = y[:N-i]; y = y/np.sqrt(np.mean(y[abs(y) > .03]**2))*.13; vo[i:i+len(y)] += y; print(k, at, '->', round(at+len(y)/SR, 2), 'tempo x%.2f' % t)
+vo = filt(vo, 60, 'high'); vo += .16*filt(vo, [90, 200], 'band', 1)+.12*filt(vo, [3000, 6500], 'band', 1)   # solo corpo e aria: la dinamica resta quella dell'interprete
+env = np.sqrt(np.maximum(1e-9, filt(vo**2, 12, o=1))); vo *= (np.maximum(env, .06)/.06)**-.20*1.4
 V = np.stack([vo, vo], 1); V += .07*rev(V, 1.1, 4200)
 duck = filt((env > .012).astype(float), 2.2, o=1); duck = np.clip(np.maximum(duck, np.r_[duck[int(.12*SR):], np.zeros(int(.12*SR))]), 0, 1)
 mus = dry+rev(wet, 4.2)*1.15+drums+rev(drums, 1.2)*.12; mus = filt(mus, 28, 'high'); fxb = fx+rev(fx, 3)*.35
