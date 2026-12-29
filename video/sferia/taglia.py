@@ -11,7 +11,7 @@ def f0(y, sr):
     for i in range(0, len(y)-W, 120):
         x = y[i:i+W]; e = np.sqrt((x**2).mean())
         if e < .02: continue
-        x = (x-x.mean())*np.hanning(W); a = np.fft.irfft(abs(np.fft.rfft(x, 1024))**2)[:W]; a = a/a[0]; L = slice(8000//260, 8000//62); k = np.argmax(a[L])+L.start
+        x = (x-x.mean())*np.hanning(W); a = np.fft.irfft(abs(np.fft.rfft(x, 1024))**2)[:W]; a = a/a[0]; L = slice(8000//420, 8000//62); k = np.argmax(a[L])+L.start
         if a[k] > .45: o.append(8000/k)
     return np.array(o)
 for f in sys.argv[1:]:
