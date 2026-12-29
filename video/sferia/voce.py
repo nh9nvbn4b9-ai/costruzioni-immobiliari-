@@ -1,16 +1,16 @@
-"""Narrazione: Supertonic 3 (sherpa-onnx 1.13.8), voce maschile 7. Uso: voce.py <cartella modello> <out>"""
-import sys, numpy as np, sherpa_onnx as so
-from scipy.io import wavfile
-d, out = sys.argv[1].rstrip('/')+'/', sys.argv[2]
-m = so.OfflineTtsSupertonicModelConfig(*[d+x for x in ('duration_predictor.int8.onnx', 'text_encoder.int8.onnx', 'vector_estimator.int8.onnx', 'vocoder.int8.onnx', 'tts.json', 'unicode_indexer.bin', 'voice.bin')])
-t = so.OfflineTts(so.OfflineTtsConfig(model=so.OfflineTtsModelConfig(supertonic=m, num_threads=4)))
-P = {'a1': ("Sei sicuro che il modo in cui presenti i tuoi immobili, sia ancora al passo con il futuro?", 1.08),
- 'b1': ("Immagina che i tuoi clienti possano entrare in un immobile, esplorarlo in ogni dettaglio, e visitarlo da qualsiasi luogo.", 1.08),
- 'c1': ("E non finisce qui.", .9),
- 'c2': ("Un assistente AI vocale permette ai tuoi clienti di parlare direttamente con la tecnologia, e ottenere informazioni sugli immobili in modo naturale.", 1.08),
- 'd1': ("Tutto questo, in un'unica piattaforma progettata per le agenzie immobiliari.", 1.05), 'e1': ("Il futuro delle visite immobiliari è già qui.", .98),
- 'e2': ("Entra in Sferia.", .92), 'e3': ("Le prime cento agenzie possono provarla gratuitamente per sette giorni.", 1.0)}
-for k, (x, sp) in P.items():
-    g = so.GenerationConfig(); g.sid = 7; g.num_steps = 24; g.speed = sp; g.extra = {'lang': 'it'}
-    a = t.generate(x, g); y = np.array(a.samples); r = a.sample_rate; e = np.where(abs(y) > .006*abs(y).max())[0]; y = y[max(0, e[0]-900):e[-1]+4000]
-    wavfile.write(f'{out}/vo_{k}.wav', r, (y/abs(y).max()*30000).astype(np.int16)); print(k, round(len(y)/r, 2), flush=True)
+"""Narrazione recitata con Qwen3-TTS VoiceDesign (Apache 2.0). Uso: voce.py <seme> <stili,separati> b <gruppi>; lo spot usa lo stile umano2, seme 7, seconda ripresa. Poi taglia.py e audio.py."""
+import sys, time, torch, numpy as np, soundfile as sf
+from qwen_tts import Qwen3TTSModel
+seed = int(sys.argv[1]); styles = sys.argv[2].split(','); torch.set_num_threads(4); D = dict(f=torch.float32, b=torch.bfloat16)[sys.argv[3]]
+STY = {
+ 'caldo': "Attore doppiatore italiano madrelingua, uomo sui quarantacinque anni, voce profonda, calda e vellutata, leggermente roca, molto vicina al microfono. Recitazione intima ed emotiva da spot cinematografico di lusso: comincia quasi sussurrando, con curiosità e una punta di sfida, poi cresce in meraviglia ed entusiasmo sincero, e chiude con fiducia e orgoglio sorridente. Respiri naturali, pause espressive, ritmo vario. Mai da annunciatore, mai robotico.",
+ 'cinema': "Narratore da trailer cinematografico italiano, uomo maturo di cinquant'anni, timbro basso, pieno e avvolgente, con respiro udibile. Parla come se confidasse un segreto importante a un amico: teso e misterioso all'inizio, commosso e stupito nel mezzo, solenne e luminoso alla fine. Dizione italiana perfetta, emozione autentica, intonazione molto espressiva.",
+ 'umano': "Uomo italiano di trentotto anni, voce calda, naturale e sorridente, spontanea come in una conversazione vera. Coinvolto, emozionato da quello che racconta, con sfumature, piccoli respiri e cambi di ritmo. Tono sicuro e complice, premium, mai recitato in modo finto.",
+ 'umano2': "Uomo italiano di quarant'anni, voce da baritono profonda, calda e sorridente, spontanea come in una conversazione vera. Emozionato e coinvolto da quello che racconta: incuriosito all'inizio, poi sempre più entusiasta e meravigliato, infine orgoglioso e commosso. Ritmo scorrevole e vivace, pause brevi, piccoli respiri. Mai da annunciatore.",
+ 'attore': "Attore di teatro italiano di quarantacinque anni, baritono profondo e vellutato, grande intensità emotiva ma sempre naturale. Parla a un amico guardandolo negli occhi: provocatorio, poi appassionato, poi stupito, poi fiero. Ritmo sciolto e deciso, pause brevi, respiro udibile, intonazione ricchissima di sfumature."}
+T = "Sei sicuro che il modo in cui presenti i tuoi immobili, sia ancora al passo con il futuro? Immagina che i tuoi clienti possano entrare in un immobile, esplorarlo in ogni dettaglio, e visitarlo da qualsiasi luogo. E non finisce qui. Un assistente AI vocale permette ai tuoi clienti di parlare direttamente con la tecnologia, e ottenere informazioni sugli immobili in modo naturale. Tutto questo, in un'unica piattaforma progettata per le agenzie immobiliari. Il futuro delle visite immobiliari è già qui! Entra in Sferia. Le prime cento agenzie possono provarla gratuitamente per sette giorni."
+t = time.time(); m = Qwen3TTSModel.from_pretrained('m-1.7B-VoiceDesign', device_map='cpu', dtype=D); torch.manual_seed(seed)
+print('caricato', round(time.time()-t), flush=True)
+for b in range(int(sys.argv[4])):
+    torch.manual_seed(seed+b); w, sr = m.generate_voice_design(text=[T]*len(styles), instruct=[STY[x] for x in styles], language=['Italian']*len(styles), max_new_tokens=560)
+    for k, (x, y) in enumerate(zip(styles, w)): sf.write(f'take_{x}_{seed+b}{k}.wav', y, sr, subtype='PCM_16'); print(x, seed+b, k, round(len(y)/sr, 1), 's audio in', round(time.time()-t), 's', flush=True)
