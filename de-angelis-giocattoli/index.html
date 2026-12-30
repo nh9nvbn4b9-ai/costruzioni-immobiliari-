@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>De Angelis Giocattoli</title>
-<meta name="claude:search" content="Sito vetrina ed e-commerce (solo interfaccia) di De Angelis Giocattoli, negozio di giochi in via Balme a Torino. Pagina unica con menu a tendina, chi siamo, orari, mappa e contatti, più la pagina del catalogo in arrivo e un carrello. Stile retrò e poetico: colori pastello, mensole di legno, la rana del logo.">
+<meta name="claude:search" content="Sito vetrina ed e-commerce (solo interfaccia) di De Angelis Giocattoli, negozio di giochi in via Balme a Torino. Pagina unica con menu a tendina, chi siamo, orari, mappa e contatti, più la pagina del catalogo in arrivo e un carrello. Stile retrò e poetico: colori pastello, mensole di legno, la rana del logo, trenino, palloncino e giostrina animati.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Elsie+Swash+Caps:wght@400;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital@1&family=Alegreya+Sans:wght@400;500;700&family=Elsie+Swash+Caps:wght@400;900&display=swap">
 <style>
 :root{
   --cielo:#c3dbe0;--cielo2:#b6d2d8;--rosa:#f0cfc0;--rosa2:#eac2b1;--carta:#fbf7ef;--salvia:#d3e0bd;
@@ -29,6 +29,7 @@ section{padding:clamp(56px,8vw,104px) max(5vw,18px)}
 .in{max-width:1180px;margin-inline:auto}
 button{font:inherit;color:inherit;cursor:pointer}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:10px 24px;border:2px solid var(--petrolio);border-radius:999px;background:var(--petrolio);color:#fff;font-weight:700;text-decoration:none;line-height:1.2}
+.btn{position:relative;border-radius:14px}.btn::after{content:"";position:absolute;inset:3px;border:1.5px dashed #ffffff8c;border-radius:9px;pointer-events:none}.btn.b::after{border-color:#28606f73}
 .btn:hover{background:#1c4b58;border-color:#1c4b58}
 .btn.b{background:transparent;color:#1c4b58}
 .btn.b:hover{background:#ffffff80}
@@ -93,7 +94,7 @@ header .in{display:flex;align-items:center;gap:10px}
 /* orari */
 .orari{background:var(--cielo)}
 .orari .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(24px,5vw,70px);align-items:center}
-.orari h2+p{font-size:20px;margin:16px 0 0}
+.orari h2~p{font-size:20px;margin:16px 0 0}
 .tavola{margin:0;padding:clamp(12px,2vw,22px) clamp(14px,3vw,34px);border:2px solid var(--ink);border-radius:20px;background:repeating-linear-gradient(1deg,#94683f00 0 26px,#94683f24 27px 28px,#94683f00 30px 58px),var(--legno);box-shadow:0 10px 0 var(--legno3)}
 .tavola div{display:grid;grid-template-columns:minmax(0,1fr) 7.2em 7.2em;gap:6px;align-items:center;padding:9px 12px;border-radius:10px;font-size:20px;font-variant-numeric:tabular-nums}
 .tavola div+div{border-top:1px solid #3b231b40}
@@ -138,15 +139,98 @@ dialog h2{font-size:32px}
 .vuoto svg{width:200px}
 .vuoto p{margin:20px 0}
 
+/* dettagli retrò */
+.apri p,.regalo p,.con .in>p,.orari h2~p,.cat .t p,.pag .t p{font-family:"Alegreya","Palatino Linotype",Georgia,serif;font-style:italic}
+.festone{width:100%;height:62px;max-width:none;margin-bottom:-14px}
+.band{transform-box:fill-box;transform-origin:50% 0;animation:vento 3s ease-in-out infinite alternate}
+.apri .in{position:relative;z-index:1}
+.giochi{display:block;padding:0;border:0;background:none}
+.giochi svg{width:100%}
+.apri .insegna{position:relative;z-index:2}
+.insegna img{width:100%}
+.insegna .palloncino{position:absolute;left:68.51%;top:2.88%;width:30.19%;transform-origin:32.3% 80.8%;animation:tira 4.5s ease-in-out infinite alternate}
+.giostrina{position:absolute;z-index:0;width:min(15vw,190px);left:36%;top:-62px;transform-origin:50% 0;animation:vento2 6s ease-in-out infinite alternate}
+.pende{transform-box:fill-box;transform-origin:50% 0;animation:vento 4s ease-in-out infinite alternate}
+.mensola{position:relative}
+.merletto::after{content:"";position:absolute;left:0;right:0;top:100%;height:24px;z-index:1;background:radial-gradient(circle at 18px 9px,#5a392c66 2.500px,#0000 3px) 0 0/36px 24px repeat-x,radial-gradient(circle at 18px 4px,var(--m,#fffaf2) 17.500px,#5a392c55 18px 18.800px,#0000 19.300px) 0 0/36px 24px repeat-x}
+.apri{overflow:clip;overflow-clip-margin:30px;position:relative;z-index:1}.apri .merletto{--m:#eac2b1}
+.chi{background:radial-gradient(circle at 4% 30%,#c3dbe08c,#0000 34%),radial-gradient(circle at 98% 78%,#f0cfc08c,#0000 36%),var(--carta)}
+.volo{position:sticky;top:100px;animation:vola 7s ease-in-out infinite alternate;transform-origin:50% 100%}.volo img{animation:none}
+.chi h2~p:first-of-type::first-letter{font:400 66px/.8 var(--titoli);float:left;padding:7px 9px 0 0;color:var(--petrolio)}
+.regalo{position:relative;border-radius:6px;padding:0;background:repeating-linear-gradient(-45deg,#d99c88 0 16px,#fffaf2 16px 28px,#8fb6c0 28px 44px,#fffaf2 44px 56px);box-shadow:0 10px 22px -12px #3b231b80;rotate:-.7deg}
+.regalo{padding:clamp(24px,3vw,36px)}.regalo::before{content:"";position:absolute;inset:11px;background:#fffaf2}
+.regalo>*{position:relative}.regalo p{font-size:21px;line-height:1.5}
+.bollo{float:right;width:84px;margin:0 0 10px 92px;padding:7px;background:radial-gradient(circle at 5px 5px,#fffaf2 3px,#0000 3.300px) -5px -5px/10px 10px,#cfae8e;}
+.bollo img{background:var(--cielo)}
+.bollo svg{position:absolute;width:130px;max-width:none;right:30px;top:20px;opacity:.6;rotate:-9deg}
+.fregio{width:170px;margin-top:14px;fill:none;stroke:var(--mattone);stroke-width:2;stroke-linecap:round}
+.pag .fregio{margin-inline:auto}.chi .fregio{margin:-8px 0 24px}
+.orari{background:var(--salvia)}
+.tavola{position:relative;margin-top:54px;transform-origin:50% -54px}
+.tavola::before{content:"";position:absolute;left:50%;top:-58px;width:min(300px,70%);height:58px;translate:-50%;background:linear-gradient(to bottom right,#0000 calc(50% - 1.500px),#7a5640 calc(50% - 1px) calc(50% + 1px),#0000 calc(50% + 1.500px)) 0 0/50% 100% no-repeat,linear-gradient(to bottom left,#0000 calc(50% - 1.500px),#7a5640 calc(50% - 1px) calc(50% + 1px),#0000 calc(50% + 1.500px)) 100% 0/50% 100% no-repeat}
+.tavola::after{content:"";position:absolute;left:50%;top:-66px;width:15px;height:15px;translate:-50%;border-radius:50%;background:var(--mattone);border:2px solid #5a392c}
+.dove{position:relative;overflow:hidden;background:linear-gradient(#b9d3da,#f0cfc0 62%,#f6e0bd)}
+.dove .in,.vie{position:relative;z-index:1}
+.nube{position:absolute;width:170px;left:0;top:44%;opacity:.8;animation:nube 70s linear infinite}
+.nube.due{width:110px;top:12%;animation-duration:95s;animation-delay:-60s}
+.viaggio{position:absolute;width:62px;left:0;bottom:max(225px,25vw);animation:viaggio 38s linear infinite;animation-delay:-13s}
+.vetro{fill:#ffe39a;animation:lume 9s ease-in-out infinite}
+.camino{transform-box:fill-box;transform-origin:50% 100%;animation:fumo 5s ease-out infinite}
+.filo{width:100%;height:40px;margin-bottom:-18px}
+.voci{gap:22px}
+.voci li{transform-origin:50% 8px;animation:vento2 4s ease-in-out infinite alternate}
+.voci li:nth-child(even){animation-delay:-2.300s;margin-top:12px}.voci li:nth-child(3){animation-delay:-1.200s}
+.voci li a{position:relative;border-radius:4px;min-height:230px;padding-top:62px;clip-path:polygon(24% 0,76% 0,100% 40px,100% 100%,0 100%,0 40px)}
+.voci li a::before{content:"";position:absolute;left:50%;top:16px;width:20px;height:20px;translate:-50%;border-radius:50%;background:var(--carta);border:4px solid #b98a5c}
+.voci li a::after{content:"";position:absolute;inset:48px 9px 9px;border:1.500px dashed #5a392c66;pointer-events:none}
+.voci li a>*{margin-inline:6px}
+.voci .i{margin-top:6px}
+.voci a:focus-visible{outline-offset:-6px}
+
+/* movimento */
+.ruota,.fumo,.anello,.fiocco,.trottola{transform-box:fill-box;transform-origin:50% 50%}
+.fumo{animation:fumo 3.900s ease-out infinite}
+.fiocco{transform-origin:50% 100%}
+.trottola{transform-origin:50% 100%;rotate:8deg}
+.vista .fiocco{animation:vento 1.800s ease-in-out infinite alternate}
+.vista .trottola{animation:trottola 2.600s ease-in-out infinite}
+.vista .anello{animation:salto 4.500s ease-in-out infinite}
+.vista .tavola{animation:appeso 3.600s ease-out}
+.vista .fregio path{animation:penna 1.800s ease-out backwards}
+.vista .regalo{animation:posa 1.100s cubic-bezier(.2,.8,.3,1)}
+.tendina:not([hidden]){transform-origin:50% 0;animation:srotola .260s ease-out}
+dialog[open]{animation:entra .320s ease-out}
+main:not([hidden]){animation:pagina .450s ease-out}
+.btn{transition:translate .180s}.btn:hover{translate:0 -3px}
+.marchio:hover img{animation:vento .500s ease-in-out 4 alternate}
+.ferma *{animation-play-state:paused!important}
+@keyframes vento{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@keyframes vento2{from{transform:rotate(-1.800deg)}to{transform:rotate(1.800deg)}}
+@keyframes tira{from{transform:rotate(-3deg)}to{transform:rotate(4deg)}}
+@keyframes vola{from{transform:translateY(10px) rotate(-4deg)}to{transform:translateY(-14px) rotate(4deg)}}
+@keyframes fumo{0%{transform:translate(0,14px) scale(.3);opacity:0}20%{opacity:1}100%{transform:translate(-34px,-30px) scale(1.150);opacity:0}}
+@keyframes trottola{0%,100%{transform:rotate(-7deg)}25%{transform:rotate(2deg) scaleX(.94)}50%{transform:rotate(7deg)}75%{transform:rotate(-1deg) scaleX(.94)}}
+@keyframes salto{0%,16%,100%{transform:none}6%{transform:translateY(-15px)}12%{transform:translateY(0)}14%{transform:translateY(-3px)}}
+@keyframes appeso{0%{transform:rotate(0)}12%{transform:rotate(2.400deg)}34%{transform:rotate(-1.800deg)}56%{transform:rotate(1.100deg)}78%{transform:rotate(-.500deg)}100%{transform:rotate(0)}}
+@keyframes penna{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes posa{from{transform:translateY(34px) rotate(3deg)}to{transform:none}}
+@keyframes srotola{from{transform:scaleY(.5);opacity:.3}to{transform:none;opacity:1}}
+@keyframes entra{from{transform:translateX(100%)}to{transform:none}}
+@keyframes pagina{from{opacity:.2}to{opacity:1}}
+@keyframes nube{from{transform:translateX(-200px)}to{transform:translateX(105vw)}}
+@keyframes viaggio{0%{transform:translate(-90px,40px) rotate(-8deg)}25%{transform:translate(25vw,-10px) rotate(8deg)}50%{transform:translate(50vw,20px) rotate(-8deg)}75%{transform:translate(78vw,-30px) rotate(8deg)}100%{transform:translate(106vw,-60px) rotate(-4deg)}}
+@keyframes lume{0%,100%{fill:#ffe39a}45%,60%{fill:#7fa9b5}}
+
+@media(max-width:1000px){.giostrina{display:none}}
 @media(max-width:900px){
   .voci{grid-template-columns:1fr 1fr}
   .orari .in{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:680px){
   .apri .in,.chi .in,.cat .in{grid-template-columns:minmax(0,1fr)}
-  .apri .giochi{display:none}
+  .apri .giochi{display:none}.regalo p{font-size:19px}.bollo{width:70px;margin-left:14px}.bollo svg,.nube.due{display:none}.viaggio{width:50px;bottom:185px}.dove .in{margin-bottom:64px}.voci li a{min-height:200px}.voci li a>*{margin-inline:0}
   .testo{text-align:center}.testo p{margin:12px auto 20px}.testo .riga{justify-content:center}
-  .volo img{width:200px}.volo svg{width:66px;margin-top:-46px;margin-left:-36px}
+  .volo{position:relative;top:0}.volo img{width:200px}.volo svg{width:66px;margin-top:-46px;margin-left:-36px}
   .cat .t{padding-bottom:0}
   .scaffale{grid-template-columns:minmax(0,1fr)}.scaffale svg+svg{display:none}
   .tavola div{grid-template-columns:minmax(0,1fr) auto auto;gap:4px 10px;padding:9px 6px;font-size:16px}
@@ -165,7 +249,6 @@ dialog h2{font-size:32px}
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <filter id="mano" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter>
     <linearGradient id="lg" x2="0" y2="1"><stop stop-color="#e6c59b"/><stop offset="1" stop-color="#c4935f"/></linearGradient>
     <linearGradient id="bl" x2="0" y2="1"><stop stop-color="#9cc3cc"/><stop offset="1" stop-color="#5f93a2"/></linearGradient>
     <linearGradient id="ro" x2="0" y2="1"><stop stop-color="#edbfae"/><stop offset="1" stop-color="#cb8d79"/></linearGradient>
@@ -174,14 +257,14 @@ dialog h2{font-size:32px}
   </defs>
   <!-- trenino, cubi e trottola di legno -->
   <symbol id="s-treno" viewBox="0 0 520 190">
-    <g filter="url(#mano)" stroke="#3b231b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <g stroke="#5a392c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
       <path d="M156 146h28M330 146h26" fill="none" stroke-width="5"/>
       <path d="M18 150V52h62v44h68v54z" fill="url(#bl)"/>
       <path d="M8 52q41-22 82 0z" fill="url(#ro)"/>
       <rect x="32" y="66" width="34" height="32" rx="5" fill="#fbf7ef"/>
       <path d="M112 96V66h22v30z" fill="url(#lg)"/><path d="M105 66l6-14h24l6 14z" fill="url(#ro)"/>
       <path d="M148 104q18 16 0 34z" fill="url(#gi)"/>
-      <path d="M126 40q-14-12 2-20 4-16 22-10 18-2 14 12 6 14-12 14-12 10-26 4z" fill="#fbf7ef"/>
+      <path class="fumo" style="animation-delay:-0s" d="M116 50q-12-10 2-16 6-12 18-4 14 0 8 14-2 12-14 8-10 6-14-2z" fill="#fbf7ef" stroke-width="1.6"/><path class="fumo" style="animation-delay:-1.3s" d="M116 50q-12-10 2-16 6-12 18-4 14 0 8 14-2 12-14 8-10 6-14-2z" fill="#fbf7ef" stroke-width="1.6"/><path class="fumo" style="animation-delay:-2.6s" d="M116 50q-12-10 2-16 6-12 18-4 14 0 8 14-2 12-14 8-10 6-14-2z" fill="#fbf7ef" stroke-width="1.6"/>
       <path d="M184 150v-46h146v46z" fill="url(#lg)"/><path d="M196 118h122M196 134h122" fill="none" stroke="#94683f" stroke-width="2"/>
       <rect x="194" y="56" width="48" height="48" rx="4" fill="url(#ve)"/>
       <rect x="252" y="62" width="42" height="42" rx="4" fill="url(#ro)" transform="rotate(5 273 83)"/>
@@ -190,21 +273,20 @@ dialog h2{font-size:32px}
       <circle cx="273" cy="83" r="9" fill="#fbf7ef" stroke-width="2"/>
       <path d="M356 150v-46h146v46z" fill="url(#ro)"/><path d="M372 104v46M486 104v46" fill="none" stroke-width="2"/>
       <path d="M382 104q4-46 46-46t46 46z" fill="url(#gi)"/><path d="M400 104q2-34 28-46 26 12 28 46" fill="none" stroke-width="2"/><circle cx="428" cy="52" r="7" fill="url(#bl)"/>
-      <g fill="url(#gi)"><circle cx="48" cy="164" r="23"/><circle cx="118" cy="168" r="19"/><circle cx="216" cy="168" r="19"/><circle cx="298" cy="168" r="19"/><circle cx="388" cy="168" r="19"/><circle cx="470" cy="168" r="19"/></g>
-      <g fill="#3b231b"><circle cx="48" cy="164" r="5"/><circle cx="118" cy="168" r="4"/><circle cx="216" cy="168" r="4"/><circle cx="298" cy="168" r="4"/><circle cx="388" cy="168" r="4"/><circle cx="470" cy="168" r="4"/></g>
+      <g class="ruota"><circle cx="48" cy="164" r="23" fill="url(#gi)"/><path d="M30 164h36M48 146v36M35 151l26 26M61 151l-26 26" stroke="#94683f" stroke-width="2"/><circle cx="48" cy="164" r="4" fill="#5a392c"/></g><g class="ruota"><circle cx="118" cy="168" r="19" fill="url(#gi)"/><path d="M104 168h28M118 154v28M108 158l20 20M128 158l-20 20" stroke="#94683f" stroke-width="2"/><circle cx="118" cy="168" r="4" fill="#5a392c"/></g><g class="ruota"><circle cx="216" cy="168" r="19" fill="url(#gi)"/><path d="M202 168h28M216 154v28M206 158l20 20M226 158l-20 20" stroke="#94683f" stroke-width="2"/><circle cx="216" cy="168" r="4" fill="#5a392c"/></g><g class="ruota"><circle cx="298" cy="168" r="19" fill="url(#gi)"/><path d="M284 168h28M298 154v28M288 158l20 20M308 158l-20 20" stroke="#94683f" stroke-width="2"/><circle cx="298" cy="168" r="4" fill="#5a392c"/></g><g class="ruota"><circle cx="388" cy="168" r="19" fill="url(#gi)"/><path d="M374 168h28M388 154v28M378 158l20 20M398 158l-20 20" stroke="#94683f" stroke-width="2"/><circle cx="388" cy="168" r="4" fill="#5a392c"/></g><g class="ruota"><circle cx="470" cy="168" r="19" fill="url(#gi)"/><path d="M456 168h28M470 154v28M460 158l20 20M480 158l-20 20" stroke="#94683f" stroke-width="2"/><circle cx="470" cy="168" r="4" fill="#5a392c"/></g>
     </g>
   </symbol>
   <!-- pacchi regalo, anelli e trottola -->
   <symbol id="s-pacchi" viewBox="0 0 520 330">
-    <g filter="url(#mano)" stroke="#3b231b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <g stroke="#5a392c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
       <path d="M20 326V176h180v150z" fill="url(#bl)"/>
       <path d="M96 176h28v150H96z" fill="#fbf7ef"/><path d="M20 236h180v26H20z" fill="#fbf7ef"/>
       <path d="M46 176V74h130v102z" fill="url(#gi)"/><path d="M100 74h22v102h-22z" fill="url(#ro)"/>
-      <path d="M111 74C72 74 58 34 82 26s30 30 29 48zM111 74c39 0 53-40 29-48s-30 30-29 48z" fill="url(#ro)"/><path d="M111 74L88 104M111 74l24 30" fill="none"/>
+      <g class="fiocco"><path d="M111 74C72 74 58 34 82 26s30 30 29 48zM111 74c39 0 53-40 29-48s-30 30-29 48z" fill="url(#ro)"/><path d="M111 74L88 104M111 74l24 30" fill="none"/></g>
       <g><path d="M222 326q-10 0-10-10t10-10h132q10 0 10 10t-10 10z" fill="url(#lg)"/>
       <path d="M282 306V112h12v194z" fill="url(#lg)"/>
-      <rect x="222" y="268" width="132" height="38" rx="19" fill="url(#bl)"/><rect x="233" y="230" width="110" height="38" rx="19" fill="url(#ve)"/><rect x="243" y="192" width="90" height="38" rx="19" fill="url(#gi)"/><rect x="253" y="154" width="70" height="38" rx="19" fill="url(#ro)"/><circle cx="288" cy="126" r="25" fill="url(#bl)"/></g>
-      <g transform="rotate(10 440 326)"><path d="M434 238v-48h14v48z" fill="url(#lg)"/><circle cx="441" cy="184" r="10" fill="url(#ro)"/>
+      <rect class="anello" style="animation-delay:0.00s" x="222" y="268" width="132" height="38" rx="19" fill="url(#bl)"/><rect class="anello" style="animation-delay:0.13s" x="233" y="230" width="110" height="38" rx="19" fill="url(#ve)"/><rect class="anello" style="animation-delay:0.26s" x="243" y="192" width="90" height="38" rx="19" fill="url(#gi)"/><rect class="anello" style="animation-delay:0.39s" x="253" y="154" width="70" height="38" rx="19" fill="url(#ro)"/><circle class="anello" style="animation-delay:0.52s" cx="288" cy="126" r="25" fill="url(#bl)"/></g>
+      <g class="trottola"><path d="M434 238v-48h14v48z" fill="url(#lg)"/><circle cx="441" cy="184" r="10" fill="url(#ro)"/>
       <path d="M376 258q64-46 130 0-14 40-65 68-52-28-65-68z" fill="url(#ro)"/><path d="M376 258q64 26 130 0-4 12-12 24-54 18-106 0-8-12-12-24z" fill="#fbf7ef"/><path d="M400 296q41 12 82 0-16 18-41 30-25-12-41-30z" fill="url(#bl)"/></g>
     </g>
   </symbol>
@@ -236,6 +318,7 @@ dialog h2{font-size:32px}
 
 <main id="home">
   <section class="apri" id="inizio">
+    <svg class="festone" viewBox="0 0 2040 70" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><g stroke="#5a392c" stroke-width="1.5" stroke-linejoin="round"><path class="band" style="animation-delay:-0.00s" d="M8 18h44l-22 40z" fill="#eac2b1"/><path class="band" style="animation-delay:-0.37s" d="M68 27h44l-22 40z" fill="#fbf7ef"/><path class="band" style="animation-delay:-0.74s" d="M128 27h44l-22 40z" fill="#cbdcae"/><path class="band" style="animation-delay:-1.11s" d="M188 18h44l-22 40z" fill="#f3e0b0"/><path class="band" style="animation-delay:-1.48s" d="M248 18h44l-22 40z" fill="#8fb6c0"/><path class="band" style="animation-delay:-1.85s" d="M308 27h44l-22 40z" fill="#eac2b1"/><path class="band" style="animation-delay:-2.22s" d="M368 27h44l-22 40z" fill="#fbf7ef"/><path class="band" style="animation-delay:-2.59s" d="M428 18h44l-22 40z" fill="#cbdcae"/><path class="band" style="animation-delay:-2.96s" d="M488 18h44l-22 40z" fill="#f3e0b0"/><path class="band" style="animation-delay:-0.33s" d="M548 27h44l-22 40z" fill="#8fb6c0"/><path class="band" style="animation-delay:-0.70s" d="M608 27h44l-22 40z" fill="#eac2b1"/><path class="band" style="animation-delay:-1.07s" d="M668 18h44l-22 40z" fill="#fbf7ef"/><path class="band" style="animation-delay:-1.44s" d="M728 18h44l-22 40z" fill="#cbdcae"/><path class="band" style="animation-delay:-1.81s" d="M788 27h44l-22 40z" fill="#f3e0b0"/><path class="band" style="animation-delay:-2.18s" d="M848 27h44l-22 40z" fill="#8fb6c0"/><path class="band" style="animation-delay:-2.55s" d="M908 18h44l-22 40z" fill="#eac2b1"/><path class="band" style="animation-delay:-2.92s" d="M968 18h44l-22 40z" fill="#fbf7ef"/><path class="band" style="animation-delay:-0.29s" d="M1028 27h44l-22 40z" fill="#cbdcae"/><path class="band" style="animation-delay:-0.66s" d="M1088 27h44l-22 40z" fill="#f3e0b0"/><path class="band" style="animation-delay:-1.03s" d="M1148 18h44l-22 40z" fill="#8fb6c0"/><path class="band" style="animation-delay:-1.40s" d="M1208 18h44l-22 40z" fill="#eac2b1"/><path class="band" style="animation-delay:-1.77s" d="M1268 27h44l-22 40z" fill="#fbf7ef"/><path class="band" style="animation-delay:-2.14s" d="M1328 27h44l-22 40z" fill="#cbdcae"/><path class="band" style="animation-delay:-2.51s" d="M1388 18h44l-22 40z" fill="#f3e0b0"/><path class="band" style="animation-delay:-2.88s" d="M1448 18h44l-22 40z" fill="#8fb6c0"/><path class="band" style="animation-delay:-0.25s" d="M1508 27h44l-22 40z" fill="#eac2b1"/><path class="band" style="animation-delay:-0.62s" d="M1568 27h44l-22 40z" fill="#fbf7ef"/><path class="band" style="animation-delay:-0.99s" d="M1628 18h44l-22 40z" fill="#cbdcae"/><path class="band" style="animation-delay:-1.36s" d="M1688 18h44l-22 40z" fill="#f3e0b0"/><path class="band" style="animation-delay:-1.73s" d="M1748 27h44l-22 40z" fill="#8fb6c0"/><path class="band" style="animation-delay:-2.10s" d="M1808 27h44l-22 40z" fill="#eac2b1"/><path class="band" style="animation-delay:-2.47s" d="M1868 18h44l-22 40z" fill="#fbf7ef"/><path class="band" style="animation-delay:-2.84s" d="M1928 18h44l-22 40z" fill="#cbdcae"/><path class="band" style="animation-delay:-0.21s" d="M1988 27h44l-22 40z" fill="#f3e0b0"/><path d="M0 14q120 28 240 0q120 28 240 0q120 28 240 0q120 28 240 0q120 28 240 0q120 28 240 0q120 28 240 0q120 28 240 0q120 28 240 0" fill="none"/></g></svg>
     <div class="in">
       <div class="sx">
         <div class="testo">
@@ -243,11 +326,17 @@ dialog h2{font-size:32px}
           <p>Un negozio di quartiere a Torino, dal 1960. Giochi per bambine e bambini di tutte le età.</p>
           <div class="riga"><a class="btn" href="#catalogo">Vai al catalogo</a><a class="btn b" href="#dove-siamo">Vieni a trovarci</a></div>
         </div>
-        <svg class="giochi" viewBox="0 0 520 190" aria-hidden="true"><use href="#s-treno"/></svg>
+        <button class="giochi" id="treno" aria-label="Fai partire il trenino"><svg viewBox="0 0 520 190" aria-hidden="true"><use href="#s-treno"/></svg></button>
       </div>
-      <img class="insegna" src="assets/insegna.webp" width="1300" height="1232" alt="Il logo: una rana con il basco e il papillon, seduta su un muretto con l'insegna De Angelis, dal 1960, tiene un palloncino a forma di stella">
+      <svg class="giostrina" viewBox="0 0 200 330" aria-hidden="true"><g stroke="#5a392c" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M100 0v84" fill="none"/><path d="M18 92q82-20 164 0l-2 9q-80-18-160 0z" fill="url(#lg)"/><circle cx="100" cy="82" r="7" fill="url(#ro)"/>
+        <g class="pende"><path d="M30 96v70" fill="none"/><path d="M30 164l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" fill="url(#gi)"/></g>
+        <g class="pende" style="animation-delay:-2s"><path d="M100 88v124" fill="none"/><path d="M108 208a34 34 0 1 0 26 52 30 30 0 0 1-26-52z" fill="#fbf1d0"/><path d="M84 246q4 4 8 0M88 258q6 5 12 1" fill="none"/></g>
+        <g class="pende" style="animation-delay:-3.4s"><path d="M168 96v48" fill="none"/><path d="M146 172q-14-14 4-20 6-14 22-6 18-2 14 14 6 14-10 14z" fill="#fbf7ef"/><path d="M156 180v8M168 182v10M178 180v7" stroke="#5f93a2" fill="none"/></g>
+      </g></svg>
+      <div class="insegna" role="img" aria-label="Il logo: una rana con il basco e il papillon, seduta su un muretto con l'insegna De Angelis, dal 1960, tiene un palloncino a forma di stella"><img src="assets/insegna.webp" width="1300" height="1232" alt=""><img class="palloncino" src="assets/stella.webp" width="465" height="495" alt=""></div>
     </div>
-    <div class="mensola"></div>
+    <div class="mensola merletto"></div>
   </section>
 
   <section class="chi" id="chi-siamo">
@@ -261,6 +350,7 @@ dialog h2{font-size:32px}
         <p>De Angelis Giocattoli è un negozio di quartiere in via Balme, nel cuore di Borgo Campidoglio, a Torino. Qui trovi giochi per bambine e bambini di tutte le età: idee originali, proposte educative e marchi diversi dal solito.</p>
         <p>Ogni giocattolo entra in negozio perché lo abbiamo scelto. Guardiamo alla qualità, alla sicurezza e alla sostenibilità, e ci chiediamo sempre se farà venire voglia di inventare, scoprire e giocare insieme.</p>
         <div class="regalo">
+          <div class="bollo" aria-hidden="true"><img src="assets/rana.webp" alt="" width="420" height="442"><svg viewBox="0 0 150 90" fill="none" stroke="#28606f" stroke-width="2"><circle cx="44" cy="45" r="36"/><circle cx="44" cy="45" r="24"/><path d="M84 28q10-7 20 0t20 0 20 0M86 41q10-7 20 0t20 0 18 0M86 54q10-7 20 0t20 0 18 0"/><text x="44" y="50" text-anchor="middle" font-family="Elsie Swash Caps,Georgia,serif" font-size="14" fill="#28606f" stroke="none">Torino</text></svg></div>
           <p>Cerchi un regalo e non sai da dove partire? Raccontaci chi lo riceverà: quanti anni ha, cosa lo incuriosisce, cosa lo fa ridere. Al resto pensiamo insieme, con calma e senza fretta.</p>
           <a class="btn" target="_blank" rel="noopener" href="https://wa.me/393291510985?text=Ciao!%20Cerco%20un%20regalo%20e%20vorrei%20un%20consiglio."><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Raccontacelo su WhatsApp</a>
         </div>
@@ -278,7 +368,7 @@ dialog h2{font-size:32px}
       </div>
       <svg viewBox="0 0 520 330" aria-hidden="true"><use href="#s-pacchi"/></svg>
     </div>
-    <div class="mensola"></div>
+    <div class="mensola merletto"></div>
   </section>
 
   <section class="orari" id="orari">
@@ -304,13 +394,16 @@ dialog h2{font-size:32px}
         <a class="btn b" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Via%20Balme%2011%2Fc%2C%2010143%20Torino%20TO">Indicazioni stradali</a>
       </div>
     </div>
-    <div class="vie"><svg id="vie" viewBox="0 0 1400 380" aria-hidden="true"></svg></div>
+    <img class="viaggio" src="assets/stella.webp" alt="" width="465" height="495">
+    <svg class="nube" viewBox="0 0 150 60" aria-hidden="true"><path d="M20 54q-22-14 2-26 8-24 36-16 22-20 42 4 36-4 34 22 10 12-8 16z" fill="#fbf7ef"/></svg><svg class="nube due" viewBox="0 0 150 60" aria-hidden="true"><path d="M20 54q-22-14 2-26 8-24 36-16 22-20 42 4 36-4 34 22 10 12-8 16z" fill="#fbf7ef"/></svg>
+    <div class="vie"><svg id="vie" viewBox="0 -10 1400 390" aria-hidden="true"></svg></div>
   </section>
 
   <section class="con" id="contatti">
     <div class="in">
       <h2>Contatti</h2>
       <p>Una telefonata, un messaggio o una visita: scegli tu.</p>
+      <svg class="filo" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4Q500 62 1000 4" fill="none" stroke="#7a5640" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>
       <ul class="voci">
         <li><a href="tel:+393291510985"><svg class="i" aria-hidden="true"><use href="#i-tel"/></svg><b>Telefono</b>329 151 0985</a></li>
         <li><a target="_blank" rel="noopener" href="https://wa.me/393291510985"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg><b>WhatsApp</b>329 151 0985</a></li>
@@ -333,7 +426,7 @@ dialog h2{font-size:32px}
         <svg viewBox="0 0 520 330"><use href="#s-pacchi"/></svg>
         <svg viewBox="0 0 520 190"><use href="#s-treno"/></svg>
       </div>
-      <div class="mensola"></div><div class="sotto"></div>
+      <div class="mensola merletto"></div><div class="sotto"></div>
     </div>
   </section>
 </main>
@@ -349,7 +442,7 @@ dialog h2{font-size:32px}
   <div>
     <div class="testa"><h2 id="t-car">Carrello</h2><button class="chiudi" id="chiudi-carrello" aria-label="Chiudi il carrello"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div class="vuoto">
-      <svg viewBox="0 0 200 150" aria-hidden="true"><g filter="url(#mano)" stroke="#3b231b" stroke-width="3" stroke-linejoin="round"><path d="M40 66Q100-44 160 66" fill="none" stroke-width="7"/><path d="M22 66h156l-18 78H40z" fill="url(#lg)"/><path d="M27 88h146M33 110h134M37 128h126M62 66l8 78M100 66v78M138 66l-8 78" fill="none" stroke="#94683f" stroke-width="2"/><path d="M14 56h172v16H14z" fill="url(#ro)"/></g></svg>
+      <svg viewBox="0 0 200 150" aria-hidden="true"><g stroke="#5a392c" stroke-width="2.4" stroke-linejoin="round"><path d="M40 66Q100-44 160 66" fill="none" stroke-width="7"/><path d="M22 66h156l-18 78H40z" fill="url(#lg)"/><path d="M27 88h146M33 110h134M37 128h126M62 66l8 78M100 66v78M138 66l-8 78" fill="none" stroke="#94683f" stroke-width="2"/><path d="M14 56h172v16H14z" fill="url(#ro)"/></g></svg>
       <p>Il carrello è ancora vuoto.<br>Il catalogo arriverà presto.</p>
       <a class="btn" href="#catalogo">Vai al catalogo</a>
     </div>
@@ -359,6 +452,10 @@ dialog h2{font-size:32px}
 <script>
 {
   const $ = id => document.getElementById(id);
+  const calma = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  // Il fregio a penna sotto i titoli
+  document.querySelectorAll('main h2,.pag h1').forEach(h => h.insertAdjacentHTML('afterend', '<svg class="fregio" viewBox="0 0 170 24" aria-hidden="true"><path pathLength="1" stroke-dasharray="1" d="M14 10a5 5 0 1 0-5 6c12 3 26-8 44-6s22 12 34 8 4-16-3-10 12 14 34 8 24-10 40-4-2 12-4 4"/></svg>'));
 
   // Oggi, secondo l'ora di Torino
   const giorno = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Rome' })).getDay();
@@ -373,10 +470,10 @@ dialog h2{font-size:32px}
     [150, 190, '#eac2b1', '#8a5a48', 2, 1], [190, 228, '#e4ecd2', '#a85f4c', 3, 2], [150, 172, '#f3e0b0', '#8a5a48', 2, 1], [130, 220, '#c3dbe0', '#a85f4c', 2, 2]
   ];
   const T = 340; let x = -22, s = '';
-  const finestra = (x, y) => `<path d="M${x} ${y + 42}V${y}h26v42z" fill="#7fa9b5"/><path d="M${x + 13} ${y}v42M${x} ${y + 18}h26" stroke-width="1.500"/><path d="M${x - 11} ${y}h10v42h-10zM${x + 27} ${y}h10v42h-10z" fill="#8fae78"/><path d="M${x - 8} ${y + 46}h42"/>`;
+  const finestra = (x, y) => `<path d="M${x} ${y + 42}V${y}h26v42z" class="vetro" style="animation-delay:-${(x * 7 % 90) / 10}s"/><path d="M${x + 13} ${y}v42M${x} ${y + 18}h26" stroke-width="1.500"/><path d="M${x - 11} ${y}h10v42h-10zM${x + 27} ${y}h10v42h-10z" fill="#8fae78"/><path d="M${x - 8} ${y + 46}h42"/>`;
   for (const [w, h, f, t, n, p, bottega] of case_) {
     const y = T - h;
-    s += `<path d="M${x} ${T}V${y}h${w}v${h}z" fill="${f}"/><path d="M${x + w - 16} ${T}V${y}h16v${h}z" fill="#3b231b18" stroke="none"/><path d="M${x + w * .7} ${y - 22}v-34h20v34z" fill="#c98f7a"/><path d="M${x - 8} ${y}l22-34h${w - 28}l22 34z" fill="${t}"/>`;
+    s += `<path d="M${x} ${T}V${y}h${w}v${h}z" fill="${f}"/><path d="M${x + w - 16} ${T}V${y}h16v${h}z" fill="#3b231b18" stroke="none"/><path d="M${x + w * .7} ${y - 22}v-34h20v34z" fill="#c98f7a"/><path class="camino" style="animation-delay:-${x % 5}s" d="M${x + w * .7} ${y - 66}q-10-8 2-14 8-10 18-1 12 4 4 13-10 8-24 2z" fill="#fbf7ef" stroke="none"/><path d="M${x - 8} ${y}l22-34h${w - 28}l22 34z" fill="${t}"/>`;
     for (let r = 0; r < p; r++) for (let i = 0; i < n; i++) s += finestra(x + (i + .5) * w / n - 13, y + 16 + r * (bottega ? 58 : 64));
     if (bottega) {
       s += `<path d="M${x + 24} ${T}v-98h${w - 48}v98z" fill="#28606f"/>
@@ -389,7 +486,33 @@ dialog h2{font-size:32px}
     } else s += `<path d="M${x + w / 2 - 17} ${T}v-52q17-18 34 0v52z" fill="#94683f"/><circle cx="${x + w / 2 + 9}" cy="${T - 26}" r="2" fill="#3b231b"/>`;
     x += w;
   }
-  $('vie').innerHTML = `<g stroke="#3b231b" stroke-width="2" stroke-linejoin="round" fill="none">${s}</g><path d="M0 ${T}h1400v40H0z" fill="#d9c7b2"/><path d="M0 ${T}h1400M0 ${T + 13}h1400" stroke="#3b231b" stroke-width="2"/>`;
+  $('vie').innerHTML = `<g stroke="#5a392c" stroke-width="1.8" stroke-linejoin="round" fill="none">${s}</g><path d="M0 ${T}h1400v40H0z" fill="#d9c7b2"/><path d="M0 ${T}h1400M0 ${T + 13}h1400" stroke="#3b231b" stroke-width="2"/>`;
+
+  // I disegni diventano pezzi veri, così ogni parte può muoversi da sola
+  document.querySelectorAll('main svg > use[href^="#s-"]').forEach(u => u.replaceWith(...$(u.getAttribute('href').slice(1)).cloneNode(true).childNodes));
+
+  // Si muove solo ciò che è sullo schermo
+  const occhio = new IntersectionObserver(l => l.forEach(e => {
+    e.target.classList.toggle('ferma', !e.isIntersecting);
+    if (e.isIntersecting) e.target.classList.add('vista');
+  }), { rootMargin: '0px 0px -12% 0px' });
+  document.querySelectorAll('main section').forEach(n => occhio.observe(n));
+
+  // Il trenino arriva da sinistra; se lo tocchi riparte, passa dietro il muretto e ritorna
+  const treno = $('treno'); let corsa = false;
+  const viaggia = async (da, a, ms, easing) => {
+    const fine = treno.animate([{ transform: `translateX(${da}px)` }, { transform: `translateX(${a}px)` }], { duration: ms, easing, fill: 'both' });
+    treno.querySelectorAll('.ruota').forEach(r => r.animate([{ transform: 'rotate(0)' }, { transform: `rotate(${(a - da) * 1.6}deg)` }], { duration: ms, easing }));
+    await fine.finished.catch(() => {}); fine.cancel();
+  };
+  const arriva = () => viaggia(-treno.getBoundingClientRect().right - 40, 0, 4200, 'cubic-bezier(.15,.6,.3,1)');
+  if (!calma && treno.offsetWidth) { corsa = true; arriva().finally(() => corsa = false); }
+  treno.addEventListener('click', async () => {
+    if (corsa || calma) return;
+    corsa = true;
+    await viaggia(0, innerWidth, 4200, 'cubic-bezier(.5,0,.9,.6)');
+    await arriva(); corsa = false;
+  });
 
   // Menu a tendina
   const bm = $('apri-menu'), td = $('tendina');
