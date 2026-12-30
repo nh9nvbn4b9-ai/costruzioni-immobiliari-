@@ -200,10 +200,18 @@ dialog h2{font-size:32px}
 .firma{margin:30px 0 0;font-size:16px}
 
 /* prodotti */
+.copertine{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),340px));justify-content:center;gap:clamp(16px,3vw,40px);max-width:1180px;margin:0 auto clamp(56px,8vw,100px);padding:0;list-style:none}
+.copertine a{display:flex;flex-direction:column;height:100%;padding:14px 14px 20px;background:#fffaf2;border-radius:6px;box-shadow:0 18px 26px -18px #3b231b99;text-align:center;text-decoration:none;transition:transform .3s}
+.copertine a:hover{transform:translateY(-6px) rotate(-1deg)}
+.copertine img{width:100%;aspect-ratio:1;object-fit:contain;padding:6%;background:#fff;border:1.5px solid #5a392c33;border-radius:4px}
+.copertine b{margin:16px 0 6px;font:400 clamp(19px,2.2vw,25px)/1.2 var(--titoli);text-wrap:balance}
+.copertine span{margin-top:auto;font-weight:700;font-size:21px;color:#1c4b58}
+.btn.indietro{justify-self:start;background:#fffaf2;margin-top:calc(-1*clamp(28px,4.5vw,64px))}
+.pag .giochi-lista{gap:22px}
+.gioco{animation:posa .5s ease-out}
 .pag{display:block;min-height:0}
 .giochi-lista{display:grid;gap:clamp(34px,5vw,64px);margin-bottom:clamp(50px,7vw,90px)}
 .gioco{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(22px,4vw,56px);align-items:center;padding:clamp(16px,2.6vw,34px);background:#fffaf2;border-radius:8px;box-shadow:0 0 0 7px #fffaf2,0 0 0 8.500px #5a392c59,0 26px 34px -20px #3b231b8c;scroll-margin-top:100px}
-.gioco:nth-child(even) .album{order:2}
 .scorri{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border:1.500px solid #5a392c40;border-radius:4px;background:#fff}
 .scorri::-webkit-scrollbar{display:none}
 .scorri img{flex:0 0 100%;width:100%;aspect-ratio:1/1.080;object-fit:cover;scroll-snap-align:start}
@@ -220,7 +228,6 @@ dialog h2{font-size:32px}
 .scheda dt{font-weight:700}.scheda dd{margin:0}
 .compra{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px}
 .pag .prezzo{margin:0;padding:10px 22px 10px 40px;font:400 32px/1.1 var(--titoli);background:radial-gradient(circle at 21px 50%,#fffaf2 5px,#94683f 5.500px 7.500px,#0000 8px),#f3e0b0;clip-path:polygon(16px 0,100% 0,100% 100%,16px 100%,0 70%,0 30%);transform-origin:20px 50%;animation:vento2 3.500s ease-in-out infinite alternate}
-.pag .prezzo.chiedi{font-size:21px;padding-block:14px}
 .presto .fregio{margin-inline:auto}
 .lista{list-style:none;margin:20px 0;padding:0}
 .lista li{display:grid;grid-template-columns:74px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:14px 0;border-bottom:1.500px dashed #5a392c4d}
@@ -277,7 +284,8 @@ main:not([hidden]){animation:pagina .450s ease-out}
 @media(max-width:680px){
   .apri .in,.chi .in,.cat .in{grid-template-columns:minmax(0,1fr)}
   .foto ul{grid-template-columns:minmax(0,1fr);gap:38px;max-width:340px;margin-inline:auto}.foto li:nth-child(2){margin-top:0}
-  .gioco{grid-template-columns:minmax(0,1fr)}.gioco:nth-child(even) .album{order:0}
+  .copertine{grid-template-columns:1fr 1fr;gap:12px}.copertine a{padding:9px 9px 16px}
+  .gioco{grid-template-columns:minmax(0,1fr)}
   .apri .giochi{display:none}.regalo p{font-size:19px}.bollo{width:70px;margin-left:14px}.bollo svg,.nube.due{display:none}.viaggio{width:50px;bottom:185px}.dove .in{margin-bottom:64px}.voci li a{min-height:200px}.voci li a>*{margin-inline:0}
   .testo{text-align:center}.testo p{margin:12px auto 20px}.testo .riga{justify-content:center}
   .volo{position:relative;top:0}.volo img{width:200px}.volo svg{width:66px;margin-top:-46px;margin-left:-36px}
@@ -480,12 +488,17 @@ main:not([hidden]){animation:pagina .450s ease-out}
 
 <main id="pagina-catalogo" hidden>
   <section class="pag">
-    <div class="t">
-      <h1 tabindex="-1" id="titolo-catalogo">Il catalogo</h1>
-      <p>I primi due giochi sono qui. Gli altri arriveranno presto.</p>
+    <div class="t" data-elenco>
+      <h1 id="titolo-catalogo">Il catalogo</h1>
+      <p>Scegli un gioco per vedere foto e dettagli.</p>
     </div>
-    <div class="in giochi-lista">
-      <article class="gioco" id="maileg-letto">
+    <ul class="copertine" data-elenco>
+      <li><a href="#maileg-letto"><img src="assets/maileg-letto-1.webp" alt="" width="511" height="511"><b>Letto a castello Maileg</b><span>€ 60</span></a></li>
+      <li><a href="#bukowski-orsetta"><img src="assets/bukowski-orsetta-1.webp" alt="" width="720" height="720"><b>Orsetta in velluto rosa Bukowski</b><span>€ 45</span></a></li>
+    </ul>
+    <div class="in giochi-lista" id="dettagli" hidden>
+      <a class="btn b indietro" href="#catalogo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Torna al catalogo</a>
+      <article class="gioco" hidden id="maileg-letto">
         <div class="album">
           <div class="scorri" tabindex="0" role="group" aria-label="Foto: Letto a castello Maileg">
             <img src="assets/maileg-letto-1.webp" width="511" height="511" alt="Letto a castello Maileg color crema con coperte e cuscini a fiori" class=intera>
@@ -506,7 +519,7 @@ main:not([hidden]){animation:pagina .450s ease-out}
           <div class="compra"><p class="prezzo">€ 60</p><button class="btn metti" data-id="maileg-letto"><svg class="i" aria-hidden="true"><use href="#i-cesto"/></svg>Aggiungi al carrello</button></div>
         </div>
       </article>
-      <article class="gioco" id="bukowski-orsetta">
+      <article class="gioco" hidden id="bukowski-orsetta">
         <div class="album">
           <div class="scorri" tabindex="0" role="group" aria-label="Foto: Orsetta in velluto rosa Bukowski">
             <img src="assets/bukowski-orsetta-1.webp" width="720" height="720" alt="Orsetta Bukowski seduta, con fiocco e abito in velluto rosa" class=intera>
@@ -523,12 +536,13 @@ main:not([hidden]){animation:pagina .450s ease-out}
             <div><dt>Brand</dt><dd>Bukowski</dd></div>
             <div><dt>Materiale</dt><dd>Pelliccia sintetica di altissima qualità</dd></div>
             <div><dt>Vestito</dt><dd>Abito in velluto rosa con dettagli sartoriali</dd></div>
+            <div><dt>Misura</dt><dd>35 cm</dd></div>
           </dl>
-          <div class="compra"><p class="prezzo chiedi">Prezzo in negozio</p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/393291510985?text=Ciao%21%20Vorrei%20sapere%20il%20prezzo%20dell%E2%80%99orsetta%20Bukowski%20in%20velluto%20rosa."><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Chiedi il prezzo su WhatsApp</a></div>
+          <div class="compra"><p class="prezzo">€ 45</p><button class="btn metti" data-id="bukowski-orsetta"><svg class="i" aria-hidden="true"><use href="#i-cesto"/></svg>Aggiungi al carrello</button></div>
         </div>
       </article>
     </div>
-    <div class="t presto">
+    <div class="t presto" data-elenco>
       <h2>Altri giochi arriveranno presto</h2>
       <p>Nel frattempo ti aspettano in negozio, in via Balme 11/c. Se cerchi qualcosa di preciso, scrivici.</p>
       <div class="riga"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/393291510985?text=Ciao!%20Vorrei%20sapere%20se%20avete%20un%20gioco."><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Chiedi su WhatsApp</a><a class="btn b" href="#inizio">Torna all'inizio</a></div>
@@ -642,8 +656,11 @@ main:not([hidden]){animation:pagina .450s ease-out}
 
   // Carrello
   const car = $('carrello');
-  // Prezzi e nomi dei giochi acquistabili: per aggiungerne uno basta una riga qui e la sua scheda nel catalogo
-  const GIOCHI = { 'maileg-letto': { nome: 'Letto a castello Maileg', euro: 60, foto: 'assets/maileg-letto-1.webp' } };
+  // Prezzi e nomi dei giochi acquistabili: per aggiungerne uno servono una riga qui, la copertina in .copertine e la scheda dei dettagli
+  const GIOCHI = {
+    'maileg-letto': { nome: 'Letto a castello Maileg', euro: 60, foto: 'assets/maileg-letto-1.webp' },
+    'bukowski-orsetta': { nome: 'Orsetta in velluto rosa Bukowski', euro: 45, foto: 'assets/bukowski-orsetta-1.webp' }
+  };
   let cesto = {};
   try {
     const salvato = JSON.parse(localStorage.getItem('deangelis-carrello')) || {};
@@ -695,11 +712,16 @@ main:not([hidden]){animation:pagina .450s ease-out}
   $('chiudi-carrello').addEventListener('click', () => car.close());
   car.addEventListener('click', e => { if (e.target === car || e.target.closest('a')) car.close(); });
 
-  // Due pagine: la home e il catalogo (#catalogo)
+  // La home, il catalogo (#catalogo) e la scheda di ogni gioco (es. #maileg-letto)
+  let vista = 'home';
   const mostra = nome => {
-    const cat = nome === 'catalogo', cambia = $('home').hidden !== cat;
+    const gioco = nome in GIOCHI, cat = gioco || nome === 'catalogo', ora = gioco ? nome : cat ? 'catalogo' : 'home', cambia = ora !== vista;
+    vista = ora;
+    document.querySelectorAll('[data-elenco]').forEach(e => e.hidden = gioco);
+    $('dettagli').hidden = !gioco;
+    document.querySelectorAll('.gioco').forEach(g => g.hidden = g.id !== nome);
     $('home').hidden = cat; $('pagina-catalogo').hidden = !cat;
-    td.querySelectorAll('a').forEach(a => a.hash === '#' + (nome || 'inizio') ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+    td.querySelectorAll('a').forEach(a => a.hash === '#' + (gioco ? 'catalogo' : nome || 'inizio') ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
     const modo = cambia ? 'instant' : 'auto';
     if (cat || !nome || nome === 'inizio') scrollTo({ top: 0, behavior: modo });
     else $(nome)?.scrollIntoView({ behavior: modo });
