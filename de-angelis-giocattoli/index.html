@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>De Angelis Giocattoli</title>
-<meta name="claude:search" content="Sito vetrina ed e-commerce (solo interfaccia) di De Angelis Giocattoli, negozio di giochi in via Balme a Torino. Pagina unica con menu a tendina, chi siamo, orari, mappa e contatti, foto della vetrina, più la pagina del catalogo in arrivo e un carrello. Stile retrò e poetico: colori pastello, mensole di legno, la rana del logo, trenino, palloncino e giostrina animati.">
+<meta name="claude:search" content="Sito vetrina ed e-commerce (solo interfaccia) di De Angelis Giocattoli, negozio di giochi in via Balme a Torino. Pagina unica con menu a tendina, chi siamo, orari, mappa e contatti, foto della vetrina, più la pagina del catalogo con i primi prodotti e un carrello che prepara la richiesta per WhatsApp. Stile retrò e poetico: colori pastello, mensole di legno, la rana del logo, trenino, palloncino e giostrina animati.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital@1&family=Alegreya+Sans:wght@400;500;700&family=Elsie+Swash+Caps:wght@400;900&display=swap">
 <style>
@@ -199,6 +199,42 @@ dialog h2{font-size:32px}
 .foto figcaption{padding:12px 4px 16px;text-align:center;font:italic 19px/1.3 "Alegreya","Palatino Linotype",Georgia,serif}
 .firma{margin:30px 0 0;font-size:16px}
 
+/* prodotti */
+.pag{display:block;min-height:0}
+.giochi-lista{display:grid;gap:clamp(34px,5vw,64px);margin-bottom:clamp(50px,7vw,90px)}
+.gioco{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(22px,4vw,56px);align-items:center;padding:clamp(16px,2.6vw,34px);background:#fffaf2;border-radius:8px;box-shadow:0 0 0 7px #fffaf2,0 0 0 8.500px #5a392c59,0 26px 34px -20px #3b231b8c;scroll-margin-top:100px}
+.gioco:nth-child(even) .album{order:2}
+.scorri{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border:1.500px solid #5a392c40;border-radius:4px;background:#fff}
+.scorri::-webkit-scrollbar{display:none}
+.scorri img{flex:0 0 100%;width:100%;aspect-ratio:1/1.080;object-fit:cover;scroll-snap-align:start}
+.scorri .intera{object-fit:contain;padding:5%}
+.mini{display:flex;gap:10px;margin-top:12px}
+.mini button{width:66px;height:66px;padding:3px;border:2px solid #5a392c33;border-radius:6px;background:#fff}
+.mini button[aria-current]{border-color:var(--petrolio)}
+.mini img{width:100%;height:100%;object-fit:cover}
+.nastro{display:inline-block;margin-bottom:14px;padding:5px 30px 5px 14px;background:var(--rosa);font:italic 18px/1.3 "Alegreya",Georgia,serif;clip-path:polygon(0 0,100% 0,calc(100% - 13px) 50%,100% 100%,0 100%)}
+.scheda h2{font-size:clamp(30px,3.400vw,42px)}
+.scheda .desc{margin:16px 0 0;font:italic 21px/1.45 "Alegreya",Georgia,serif}
+.scheda dl{margin:20px 0 26px}
+.scheda dl div{display:grid;grid-template-columns:6em minmax(0,1fr);gap:12px;padding:9px 0;border-top:1.500px dashed #5a392c4d}
+.scheda dt{font-weight:700}.scheda dd{margin:0}
+.compra{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px}
+.pag .prezzo{margin:0;padding:10px 22px 10px 40px;font:400 32px/1.1 var(--titoli);background:radial-gradient(circle at 21px 50%,#fffaf2 5px,#94683f 5.500px 7.500px,#0000 8px),#f3e0b0;clip-path:polygon(16px 0,100% 0,100% 100%,16px 100%,0 70%,0 30%);transform-origin:20px 50%;animation:vento2 3.500s ease-in-out infinite alternate}
+.pag .prezzo.chiedi{font-size:21px;padding-block:14px}
+.presto .fregio{margin-inline:auto}
+.lista{list-style:none;margin:20px 0;padding:0}
+.lista li{display:grid;grid-template-columns:74px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:14px 0;border-bottom:1.500px dashed #5a392c4d}
+.lista img{width:74px;height:74px;object-fit:contain;background:#fff;border-radius:6px;grid-row:span 2}
+.lista b{font:400 20px/1.2 var(--titoli)}
+.passi{display:flex;align-items:center;gap:4px;grid-column:2/-1}
+.passi button{min-width:44px;height:44px;border:1.500px solid #5a392c66;border-radius:10px;background:none;font-size:20px}
+.passi button:hover{background:var(--rosa)}
+.passi span{min-width:34px;text-align:center}
+.passi .via{margin-left:auto;padding:0 12px;font-size:16px}
+.conto{margin-top:auto}.conto p{display:flex;justify-content:space-between;align-items:baseline;font-size:20px}
+.conto b{font:400 32px/1 var(--titoli)}.conto .btn{width:100%}.conto small{display:block;margin-top:12px;font-size:15px;line-height:1.4}
+.vola{position:fixed;z-index:50;border-radius:8px;object-fit:contain;background:#fff;pointer-events:none}
+
 /* movimento */
 .ruota,.fumo,.anello,.fiocco,.trottola{transform-box:fill-box;transform-origin:50% 50%}
 .fumo{animation:fumo 3.900s ease-out infinite}
@@ -241,6 +277,7 @@ main:not([hidden]){animation:pagina .450s ease-out}
 @media(max-width:680px){
   .apri .in,.chi .in,.cat .in{grid-template-columns:minmax(0,1fr)}
   .foto ul{grid-template-columns:minmax(0,1fr);gap:38px;max-width:340px;margin-inline:auto}.foto li:nth-child(2){margin-top:0}
+  .gioco{grid-template-columns:minmax(0,1fr)}.gioco:nth-child(even) .album{order:0}
   .apri .giochi{display:none}.regalo p{font-size:19px}.bollo{width:70px;margin-left:14px}.bollo svg,.nube.due{display:none}.viaggio{width:50px;bottom:185px}.dove .in{margin-bottom:64px}.voci li a{min-height:200px}.voci li a>*{margin-inline:0}
   .testo{text-align:center}.testo p{margin:12px auto 20px}.testo .riga{justify-content:center}
   .volo{position:relative;top:0}.volo img{width:200px}.volo svg{width:66px;margin-top:-46px;margin-left:-36px}
@@ -314,7 +351,7 @@ main:not([hidden]){animation:pagina .450s ease-out}
 <header>
   <div class="in">
     <a class="marchio" href="#inizio"><img src="assets/rana.webp" alt="" width="420" height="442"><span>De Angelis Giocattoli</span></a>
-    <button class="tasto" id="apri-carrello" aria-haspopup="dialog"><svg class="i" aria-hidden="true"><use href="#i-cesto"/></svg><span class="p">Carrello</span><span aria-hidden="true">0</span></button>
+    <button class="tasto" id="apri-carrello" aria-haspopup="dialog"><svg class="i" aria-hidden="true"><use href="#i-cesto"/></svg><span class="p">Carrello</span><span id="quanti">0</span></button>
     <nav class="menu" aria-label="Menu principale">
       <button class="tasto" id="apri-menu" aria-expanded="false" aria-controls="tendina">Menu <svg class="i giu" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
       <ul class="tendina" id="tendina" hidden>
@@ -389,8 +426,8 @@ main:not([hidden]){animation:pagina .450s ease-out}
   <section class="cat" aria-labelledby="t-cat">
     <div class="in">
       <div class="t">
-        <h2 id="t-cat">Il catalogo arriverà presto</h2>
-        <p>Stiamo preparando gli scaffali anche qui.</p>
+        <h2 id="t-cat">Il catalogo</h2>
+        <p>I primi giochi sono sullo scaffale: il letto a castello Maileg e l’orsetta Bukowski. Gli altri arriveranno presto.</p>
         <a class="btn" href="#catalogo">Apri il catalogo</a>
       </div>
       <svg viewBox="0 0 520 330" aria-hidden="true"><use href="#s-pacchi"/></svg>
@@ -444,8 +481,56 @@ main:not([hidden]){animation:pagina .450s ease-out}
 <main id="pagina-catalogo" hidden>
   <section class="pag">
     <div class="t">
-      <h1 tabindex="-1" id="titolo-catalogo">Il catalogo arriverà presto</h1>
-      <p>Nel frattempo i giochi ti aspettano in negozio, in via Balme 11/c. Se cerchi qualcosa di preciso, scrivici.</p>
+      <h1 tabindex="-1" id="titolo-catalogo">Il catalogo</h1>
+      <p>I primi due giochi sono qui. Gli altri arriveranno presto.</p>
+    </div>
+    <div class="in giochi-lista">
+      <article class="gioco" id="maileg-letto">
+        <div class="album">
+          <div class="scorri" tabindex="0" role="group" aria-label="Foto: Letto a castello Maileg">
+            <img src="assets/maileg-letto-1.webp" width="511" height="511" alt="Letto a castello Maileg color crema con coperte e cuscini a fiori" class=intera>
+            <img src="assets/maileg-letto-2.webp" width="937" height="1250" alt="Il letto a castello in negozio, con due topini di stoffa che si arrampicano e un filo di lucine">
+          </div>
+          <div class="mini"><button aria-label="Mostra la foto 1 di 2" aria-current=true><img src="assets/maileg-letto-1.webp" alt=""></button><button aria-label="Mostra la foto 2 di 2"><img src="assets/maileg-letto-2.webp" alt=""></button></div>
+        </div>
+        <div class="scheda">
+          <span class="nastro">Prodotto di punta</span>
+          <h2>Letto a castello</h2>
+          <p class="desc">Il letto a castello è l’ideale per un pigiama party con amici, cugini o fratelli in casa Maileg.</p>
+          <dl>
+            <div><dt>Brand</dt><dd>Maileg</dd></div>
+            <div><dt>Materiale</dt><dd>Metallo e cotone, completo di materassi, cuscini e coperte</dd></div>
+            <div><dt>Misure</dt><dd>17,5 × 14,5 cm</dd></div>
+            <div><dt>Età</dt><dd>Da 3 anni</dd></div>
+          </dl>
+          <div class="compra"><p class="prezzo">€ 60</p><button class="btn metti" data-id="maileg-letto"><svg class="i" aria-hidden="true"><use href="#i-cesto"/></svg>Aggiungi al carrello</button></div>
+        </div>
+      </article>
+      <article class="gioco" id="bukowski-orsetta">
+        <div class="album">
+          <div class="scorri" tabindex="0" role="group" aria-label="Foto: Orsetta in velluto rosa Bukowski">
+            <img src="assets/bukowski-orsetta-1.webp" width="720" height="720" alt="Orsetta Bukowski seduta, con fiocco e abito in velluto rosa" class=intera>
+            <img src="assets/bukowski-orsetta-2.webp" width="937" height="1250" alt="L’orsetta appesa in negozio, con i pon pon dell’abito in primo piano">
+            <img src="assets/bukowski-orsetta-3.webp" width="937" height="1250" alt="L’orsetta seduta su una mensola, con il nome Bukowski ricamato sotto la zampa">
+          </div>
+          <div class="mini"><button aria-label="Mostra la foto 1 di 3" aria-current=true><img src="assets/bukowski-orsetta-1.webp" alt=""></button><button aria-label="Mostra la foto 2 di 3"><img src="assets/bukowski-orsetta-2.webp" alt=""></button><button aria-label="Mostra la foto 3 di 3"><img src="assets/bukowski-orsetta-3.webp" alt=""></button></div>
+        </div>
+        <div class="scheda">
+          
+          <h2>Orsetta in velluto rosa</h2>
+          
+          <dl>
+            <div><dt>Brand</dt><dd>Bukowski</dd></div>
+            <div><dt>Materiale</dt><dd>Pelliccia sintetica di altissima qualità</dd></div>
+            <div><dt>Vestito</dt><dd>Abito in velluto rosa con dettagli sartoriali</dd></div>
+          </dl>
+          <div class="compra"><p class="prezzo chiedi">Prezzo in negozio</p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/393291510985?text=Ciao%21%20Vorrei%20sapere%20il%20prezzo%20dell%E2%80%99orsetta%20Bukowski%20in%20velluto%20rosa."><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Chiedi il prezzo su WhatsApp</a></div>
+        </div>
+      </article>
+    </div>
+    <div class="t presto">
+      <h2>Altri giochi arriveranno presto</h2>
+      <p>Nel frattempo ti aspettano in negozio, in via Balme 11/c. Se cerchi qualcosa di preciso, scrivici.</p>
       <div class="riga"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/393291510985?text=Ciao!%20Vorrei%20sapere%20se%20avete%20un%20gioco."><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Chiedi su WhatsApp</a><a class="btn b" href="#inizio">Torna all'inizio</a></div>
     </div>
     <div>
@@ -468,9 +553,15 @@ main:not([hidden]){animation:pagina .450s ease-out}
 <dialog id="carrello" aria-labelledby="t-car">
   <div>
     <div class="testa"><h2 id="t-car">Carrello</h2><button class="chiudi" id="chiudi-carrello" aria-label="Chiudi il carrello"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-    <div class="vuoto">
+    <ul class="lista" id="lista" hidden></ul>
+    <div class="conto" id="conto" hidden>
+      <p><span>Totale</span><b id="totale"></b></p>
+      <a class="btn" id="invia" target="_blank" rel="noopener" href="https://wa.me/393291510985"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Invia la richiesta su WhatsApp</a>
+      <small>Il pagamento online non è attivo: il negozio ti risponde e vi accordate.</small>
+    </div>
+    <div class="vuoto" id="vuoto">
       <svg viewBox="0 0 200 150" aria-hidden="true"><g stroke="#5a392c" stroke-width="2.4" stroke-linejoin="round"><path d="M40 66Q100-44 160 66" fill="none" stroke-width="7"/><path d="M22 66h156l-18 78H40z" fill="url(#lg)"/><path d="M27 88h146M33 110h134M37 128h126M62 66l8 78M100 66v78M138 66l-8 78" fill="none" stroke="#94683f" stroke-width="2"/><path d="M14 56h172v16H14z" fill="url(#ro)"/></g></svg>
-      <p>Il carrello è ancora vuoto.<br>Il catalogo arriverà presto.</p>
+      <p>Il carrello è ancora vuoto.</p>
       <a class="btn" href="#catalogo">Vai al catalogo</a>
     </div>
   </div>
@@ -482,7 +573,7 @@ main:not([hidden]){animation:pagina .450s ease-out}
   const calma = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
   // Il fregio a penna sotto i titoli
-  document.querySelectorAll('main h2,.pag h1').forEach(h => h.insertAdjacentHTML('afterend', '<svg class="fregio" viewBox="0 0 170 24" aria-hidden="true"><path pathLength="1" stroke-dasharray="1" d="M14 10a5 5 0 1 0-5 6c12 3 26-8 44-6s22 12 34 8 4-16-3-10 12 14 34 8 24-10 40-4-2 12-4 4"/></svg>'));
+  document.querySelectorAll('main section h2:not(.scheda h2),.pag h1').forEach(h => h.insertAdjacentHTML('afterend', '<svg class="fregio" viewBox="0 0 170 24" aria-hidden="true"><path pathLength="1" stroke-dasharray="1" d="M14 10a5 5 0 1 0-5 6c12 3 26-8 44-6s22 12 34 8 4-16-3-10 12 14 34 8 24-10 40-4-2 12-4 4"/></svg>'));
 
   // Oggi, secondo l'ora di Torino
   const giorno = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Rome' })).getDay();
@@ -551,7 +642,56 @@ main:not([hidden]){animation:pagina .450s ease-out}
 
   // Carrello
   const car = $('carrello');
+  // Prezzi e nomi dei giochi acquistabili: per aggiungerne uno basta una riga qui e la sua scheda nel catalogo
+  const GIOCHI = { 'maileg-letto': { nome: 'Letto a castello Maileg', euro: 60, foto: 'assets/maileg-letto-1.webp' } };
+  let cesto = {};
+  try {
+    const salvato = JSON.parse(localStorage.getItem('deangelis-carrello')) || {};
+    for (const id in GIOCHI) if (salvato[id] > 0) cesto[id] = Math.min(99, Math.floor(salvato[id]));
+  } catch {}
+  const disegna = () => {
+    const ids = Object.keys(cesto), n = ids.reduce((t, id) => t + cesto[id], 0), tot = ids.reduce((t, id) => t + cesto[id] * GIOCHI[id].euro, 0);
+    $('quanti').textContent = n;
+    $('lista').hidden = $('conto').hidden = !n; $('vuoto').hidden = !!n;
+    $('lista').innerHTML = ids.map(id => `<li><img src="${GIOCHI[id].foto}" alt=""><b>${GIOCHI[id].nome}</b><span>€ ${cesto[id] * GIOCHI[id].euro}</span><div class="passi" data-id="${id}"><button data-d="-1" aria-label="Uno in meno">−</button><span>${cesto[id]}</span><button data-d="1" aria-label="Uno in più">+</button><button class="via" data-d="0">Togli</button></div></li>`).join('');
+    $('totale').textContent = '€ ' + tot;
+    $('invia').href = 'https://wa.me/393291510985?text=' + encodeURIComponent('Ciao! Vorrei questi giochi:\n' + ids.map(id => `${cesto[id]} x ${GIOCHI[id].nome} (€ ${GIOCHI[id].euro})`).join('\n') + `\nTotale: € ${tot}`);
+    try { localStorage.setItem('deangelis-carrello', JSON.stringify(cesto)); } catch {}
+  };
+  disegna();
+  $('lista').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const id = b.parentNode.dataset.id, d = +b.dataset.d;
+    cesto[id] = d ? Math.min(99, cesto[id] + d) : 0;
+    if (!cesto[id]) delete cesto[id];
+    disegna();
+    ($('lista').querySelector(`[data-id="${id}"] [data-d="${d}"]`) || $('chiudi-carrello')).focus();
+  });
+  document.querySelectorAll('.metti').forEach(b => b.addEventListener('click', async () => {
+    const id = b.dataset.id;
+    cesto[id] = Math.min(99, (cesto[id] || 0) + 1); disegna();
+    if (!calma) { // il gioco vola nel cestino
+      const da = b.closest('.gioco').querySelector('.scorri').getBoundingClientRect(), a = $('apri-carrello').getBoundingClientRect(), v = new Image();
+      v.src = GIOCHI[id].foto; v.alt = ''; v.className = 'vola';
+      Object.assign(v.style, { left: da.left + da.width / 2 - 90 + 'px', top: da.top + da.height / 2 - 90 + 'px', width: '180px', height: '180px' });
+      document.body.append(v);
+      const x = a.left + a.width / 2 - da.left - da.width / 2, y = a.top + a.height / 2 - da.top - da.height / 2;
+      await v.animate([{ transform: 'none' }, { transform: `translate(${x * .5}px,${y * .5 - 90}px) scale(.7) rotate(-12deg)`, offset: .5 }, { transform: `translate(${x}px,${y}px) scale(.1) rotate(14deg)` }], { duration: 750, easing: 'ease-in-out' }).finished.catch(() => {});
+      v.remove();
+    }
+    if (!car.open) car.showModal();
+  }));
   $('apri-carrello').addEventListener('click', () => car.showModal());
+
+  // Album di foto: si sfoglia con il dito, le miniature o le frecce
+  document.querySelectorAll('.album').forEach(al => {
+    const sc = al.querySelector('.scorri'), mini = [...al.querySelectorAll('.mini button')];
+    const qui = () => Math.round(sc.scrollLeft / sc.clientWidth);
+    const vai = i => sc.scrollTo({ left: Math.max(0, Math.min(mini.length - 1, i)) * sc.clientWidth, behavior: calma ? 'instant' : 'smooth' });
+    mini.forEach((m, i) => m.addEventListener('click', () => vai(i)));
+    sc.addEventListener('keydown', e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); vai(qui() + d); } });
+    sc.addEventListener('scroll', () => mini.forEach((m, i) => i === qui() ? m.setAttribute('aria-current', 'true') : m.removeAttribute('aria-current')), { passive: true });
+  });
   $('chiudi-carrello').addEventListener('click', () => car.close());
   car.addEventListener('click', e => { if (e.target === car || e.target.closest('a')) car.close(); });
 
