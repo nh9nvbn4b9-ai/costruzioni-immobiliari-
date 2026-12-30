@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>De Angelis Giocattoli</title>
+<meta name="claude:search" content="Sito vetrina ed e-commerce (solo interfaccia) di De Angelis Giocattoli, negozio di giochi in via Balme a Torino. Pagina unica con menu a tendina, chi siamo, orari, mappa e contatti, più la pagina del catalogo in arrivo e un carrello. Stile retrò e poetico: colori pastello, mensole di legno, la rana del logo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Elsie+Swash+Caps:wght@400;900&display=swap">
+<style>
+:root{
+  --cielo:#c3dbe0;--cielo2:#b6d2d8;--rosa:#f0cfc0;--rosa2:#eac2b1;--carta:#fbf7ef;--salvia:#d3e0bd;
+  --ink:#3b231b;--mattone:#a85f4c;--petrolio:#28606f;--legno:#d8b185;--legno2:#b98a5c;--legno3:#94683f;
+  --titoli:"Elsie Swash Caps","Palatino Linotype",Georgia,serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;color-scheme:light;background:var(--carta);color:var(--ink);font:18px/1.6 "Alegreya Sans","Gill Sans",Candara,sans-serif;overflow-x:clip}
+[hidden]{display:none!important}
+img,svg{display:block;max-width:100%}
+img{height:auto}
+a{color:inherit}
+h1,h2{font-family:var(--titoli);font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5vw,60px)}
+h2{font-size:clamp(33px,4vw,48px)}
+p{margin:0 0 1em;max-width:62ch}
+:focus-visible{outline:3px solid var(--petrolio);outline-offset:3px;border-radius:6px}
+section{padding:clamp(56px,8vw,104px) max(5vw,18px)}
+.in{max-width:1180px;margin-inline:auto}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:10px 24px;border:2px solid var(--petrolio);border-radius:999px;background:var(--petrolio);color:#fff;font-weight:700;text-decoration:none;line-height:1.2}
+.btn:hover{background:#1c4b58;border-color:#1c4b58}
+.btn.b{background:transparent;color:#1c4b58}
+.btn.b:hover{background:#ffffff80}
+.riga{display:flex;flex-wrap:wrap;gap:12px}
+.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* testata */
+header{position:sticky;top:0;z-index:20;background:var(--carta);border-bottom:2px solid #3b231b22;padding:8px max(5vw,18px)}
+header .in{display:flex;align-items:center;gap:10px}
+.marchio{display:flex;align-items:center;gap:10px;margin-right:auto;text-decoration:none;font:400 clamp(19px,2.4vw,25px)/1.05 var(--titoli)}
+.marchio img{width:50px;height:auto}
+.tasto{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:8px 16px;border:2px solid var(--ink);border-radius:999px;background:transparent;font-weight:700}
+.tasto:hover,.tasto[aria-expanded=true]{background:var(--rosa)}
+.tasto[aria-expanded=true] .giu{transform:rotate(180deg)}
+.menu{position:relative}
+.tendina{position:absolute;right:0;top:calc(100% + 10px);width:min(290px,calc(100vw - 36px));margin:0;padding:8px;list-style:none;background:var(--carta);border:2px solid var(--ink);border-radius:18px;box-shadow:0 12px 0 -4px #3b231b1f}
+.tendina a{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 14px;border-radius:12px;text-decoration:none;font-weight:500;font-size:19px}
+.tendina a:hover,.tendina a[aria-current]{background:var(--cielo)}
+
+/* legno */
+.mensola{height:34px;background:
+  linear-gradient(#ffffff55 0 3px,transparent 3px 24px,#0000 24px),
+  repeating-linear-gradient(91deg,#94683f00 0 60px,#94683f2e 62px 64px,#94683f00 70px 150px),
+  linear-gradient(var(--legno) 0 70%,var(--legno2) 70%);
+  border-block:2px solid var(--ink)}
+
+/* apertura */
+.apri{padding:0;background:repeating-linear-gradient(90deg,var(--cielo) 0 38px,var(--cielo2) 38px 76px);overflow:hidden}
+.apri .in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);padding:clamp(24px,3vw,40px) max(5vw,18px) 0;align-items:end}
+.apri .in{max-width:1300px}
+.testo{align-self:center;padding-bottom:8px}
+.testo p{font-size:clamp(19px,1.8vw,22px);line-height:1.45;margin:18px 0 26px;max-width:32ch}
+.insegna{width:min(100%,600px,max(320px,82vh));margin-inline:auto;margin-bottom:-2px}
+.apri .giochi{margin-top:clamp(20px,3vw,40px);width:100%}
+.sx{display:flex;flex-direction:column;justify-content:space-between;align-self:stretch}
+
+/* chi siamo */
+.chi .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(28px,6vw,90px);align-items:start}
+.volo{position:relative;display:grid;justify-items:center}
+.volo img{width:min(100%,330px);transform-origin:40% 100%;animation:dondola 7s ease-in-out infinite alternate}
+.volo svg{width:110px;margin-top:-76px;margin-left:-62px}
+@keyframes dondola{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.chi h2{margin-bottom:28px}
+.chi p{font-size:20px}
+.regalo{background:var(--rosa);border-radius:26px;padding:clamp(22px,3vw,34px);margin:30px 0}
+.regalo p{margin-bottom:20px}
+.chi .ult{margin:0}
+
+/* catalogo */
+.cat{background:var(--rosa);padding-bottom:0}
+.cat .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,5vw,70px);align-items:end}
+.cat .t{padding-bottom:clamp(36px,5vw,64px)}
+.cat .t p{margin:16px 0 24px;font-size:20px}
+.cat .mensola,.pag .mensola{margin-inline:calc(-1*max(5vw,18px))}
+.pag{background:repeating-linear-gradient(90deg,var(--rosa) 0 38px,var(--rosa2) 38px 76px);padding-bottom:0;min-height:calc(100vh - 66px);display:grid;align-content:space-between;grid-template-columns:minmax(0,1fr)}
+.pag .t{text-align:center;display:grid;justify-items:center;margin-bottom:36px}
+.pag .t p{font-size:21px;margin:18px 0 26px;max-width:44ch}
+.pag .riga{justify-content:center}
+.scaffale{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,6vw,90px);align-items:end}
+.sotto{height:clamp(40px,7vw,90px);background:var(--legno3);margin-inline:calc(-1*max(5vw,18px));background:linear-gradient(#3b231b40,#3b231b00 30px),repeating-linear-gradient(90deg,#c79c6e 0 118px,#a97b4f 118px 121px)}
+
+/* orari */
+.orari{background:var(--cielo)}
+.orari .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(24px,5vw,70px);align-items:center}
+.orari h2+p{font-size:20px;margin:16px 0 0}
+.tavola{margin:0;padding:clamp(12px,2vw,22px) clamp(14px,3vw,34px);border:2px solid var(--ink);border-radius:20px;background:repeating-linear-gradient(1deg,#94683f00 0 26px,#94683f24 27px 28px,#94683f00 30px 58px),var(--legno);box-shadow:0 10px 0 var(--legno3)}
+.tavola div{display:grid;grid-template-columns:minmax(0,1fr) 7.2em 7.2em;gap:6px;align-items:center;padding:9px 12px;border-radius:10px;font-size:20px;font-variant-numeric:tabular-nums}
+.tavola div+div{border-top:1px solid #3b231b40}
+.tavola dt{font:400 22px/1.2 var(--titoli)}
+.tavola dd{margin:0;white-space:nowrap;text-align:right;font-weight:500}
+.tavola .oggi{background:var(--carta);border-color:transparent}
+.tavola .oggi+div{border-color:transparent}
+.tavola small{font:700 15px/1 "Alegreya Sans",sans-serif;color:var(--mattone);margin-left:8px}
+
+/* dove */
+.dove{background:var(--salvia);padding-bottom:0}
+.dove .in{display:flex;flex-wrap:wrap;gap:24px 60px;justify-content:space-between;align-items:end;margin-bottom:clamp(30px,5vw,56px)}
+.dove address{font-style:normal;font-size:24px;line-height:1.35;margin-top:16px}
+.vie{margin-inline:calc(-1*max(5vw,18px));overflow:hidden}
+.vie>svg{width:100%;min-width:900px;max-width:none;position:relative;left:50%;transform:translateX(-50%)}
+.vie a:hover .tenda{fill:var(--rosa)}
+
+/* contatti */
+.con .in>p{font-size:20px;margin:14px 0 30px}
+.voci{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;list-style:none;margin:0;padding:0}
+.voci a{display:grid;gap:4px;grid-template-rows:1fr auto auto;height:100%;min-height:190px;padding:22px;border-radius:24px;text-decoration:none;line-height:1.25;overflow-wrap:anywhere}
+.voci a:hover b{text-decoration:underline;text-underline-offset:4px}
+.voci .i{width:42px;height:42px;stroke-width:1.4;margin-bottom:auto}
+.voci b{font:400 25px/1.2 var(--titoli)}
+.voci li:nth-child(1) a{background:var(--rosa)}.voci li:nth-child(2) a{background:var(--salvia)}.voci li:nth-child(3) a{background:var(--cielo)}.voci li:nth-child(4) a{background:#f3e0b0}
+
+footer{background:var(--petrolio);color:#fff;padding:34px max(5vw,18px)}
+footer .in{display:flex;flex-wrap:wrap;gap:14px 40px;justify-content:space-between;align-items:center}
+footer b{font:400 25px/1.2 var(--titoli);display:block}
+footer nav{display:flex;flex-wrap:wrap;gap:0 20px}
+footer nav a{display:inline-flex;align-items:center;min-height:44px}
+footer :focus-visible{outline-color:#fff}
+
+/* carrello */
+dialog{position:fixed;inset:0 0 0 auto;width:min(410px,100vw);height:100%;max-width:none;max-height:none;margin:0;padding:22px;border:0;border-left:2px solid var(--ink);background:var(--carta);color:var(--ink)}
+dialog::backdrop{background:#3b231b80}
+dialog>div{min-height:100%;display:flex;flex-direction:column}
+dialog h2{font-size:32px}
+.testa{display:flex;justify-content:space-between;align-items:center}
+.chiudi{width:46px;height:46px;display:grid;place-items:center;border:2px solid var(--ink);border-radius:50%;background:none}
+.vuoto{margin:auto 0;text-align:center;display:grid;justify-items:center}
+.vuoto svg{width:200px}
+.vuoto p{margin:20px 0}
+
+@media(max-width:900px){
+  .voci{grid-template-columns:1fr 1fr}
+  .orari .in{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:680px){
+  .apri .in,.chi .in,.cat .in{grid-template-columns:minmax(0,1fr)}
+  .apri .giochi{display:none}
+  .testo{text-align:center}.testo p{margin:12px auto 20px}.testo .riga{justify-content:center}
+  .volo img{width:200px}.volo svg{width:66px;margin-top:-46px;margin-left:-36px}
+  .cat .t{padding-bottom:0}
+  .scaffale{grid-template-columns:minmax(0,1fr)}.scaffale svg+svg{display:none}
+  .tavola div{grid-template-columns:minmax(0,1fr) auto auto;gap:4px 10px;padding:9px 6px;font-size:16px}
+  .tavola dt{font-size:19px}.tavola small{display:block;margin:4px 0 0}
+}
+@media(max-width:480px){
+  .marchio img{width:42px}.marchio{font-size:18px;gap:8px}
+  .tasto{padding:8px 12px}.tasto .p{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .voci a{padding:16px;min-height:165px}.voci b{font-size:20px}.voci a{font-size:15px;padding:16px 14px}
+  header .in{gap:7px}.tasto{padding:8px 10px;gap:5px}.marchio{gap:6px}.marchio img{width:38px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="mano" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter>
+    <linearGradient id="lg" x2="0" y2="1"><stop stop-color="#e6c59b"/><stop offset="1" stop-color="#c4935f"/></linearGradient>
+    <linearGradient id="bl" x2="0" y2="1"><stop stop-color="#9cc3cc"/><stop offset="1" stop-color="#5f93a2"/></linearGradient>
+    <linearGradient id="ro" x2="0" y2="1"><stop stop-color="#edbfae"/><stop offset="1" stop-color="#cb8d79"/></linearGradient>
+    <linearGradient id="ve" x2="0" y2="1"><stop stop-color="#bfd794"/><stop offset="1" stop-color="#84ab66"/></linearGradient>
+    <linearGradient id="gi" x2="0" y2="1"><stop stop-color="#f6e2a8"/><stop offset="1" stop-color="#dcb768"/></linearGradient>
+  </defs>
+  <!-- trenino, cubi e trottola di legno -->
+  <symbol id="s-treno" viewBox="0 0 520 190">
+    <g filter="url(#mano)" stroke="#3b231b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M156 146h28M330 146h26" fill="none" stroke-width="5"/>
+      <path d="M18 150V52h62v44h68v54z" fill="url(#bl)"/>
+      <path d="M8 52q41-22 82 0z" fill="url(#ro)"/>
+      <rect x="32" y="66" width="34" height="32" rx="5" fill="#fbf7ef"/>
+      <path d="M112 96V66h22v30z" fill="url(#lg)"/><path d="M105 66l6-14h24l6 14z" fill="url(#ro)"/>
+      <path d="M148 104q18 16 0 34z" fill="url(#gi)"/>
+      <path d="M126 40q-14-12 2-20 4-16 22-10 18-2 14 12 6 14-12 14-12 10-26 4z" fill="#fbf7ef"/>
+      <path d="M184 150v-46h146v46z" fill="url(#lg)"/><path d="M196 118h122M196 134h122" fill="none" stroke="#94683f" stroke-width="2"/>
+      <rect x="194" y="56" width="48" height="48" rx="4" fill="url(#ve)"/>
+      <rect x="252" y="62" width="42" height="42" rx="4" fill="url(#ro)" transform="rotate(5 273 83)"/>
+      <path d="M306 104l14-34 14 34z" fill="url(#gi)"/>
+      <path d="M218 68l4 9 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#fbf7ef" stroke-width="2"/>
+      <circle cx="273" cy="83" r="9" fill="#fbf7ef" stroke-width="2"/>
+      <path d="M356 150v-46h146v46z" fill="url(#ro)"/><path d="M372 104v46M486 104v46" fill="none" stroke-width="2"/>
+      <path d="M382 104q4-46 46-46t46 46z" fill="url(#gi)"/><path d="M400 104q2-34 28-46 26 12 28 46" fill="none" stroke-width="2"/><circle cx="428" cy="52" r="7" fill="url(#bl)"/>
+      <g fill="url(#gi)"><circle cx="48" cy="164" r="23"/><circle cx="118" cy="168" r="19"/><circle cx="216" cy="168" r="19"/><circle cx="298" cy="168" r="19"/><circle cx="388" cy="168" r="19"/><circle cx="470" cy="168" r="19"/></g>
+      <g fill="#3b231b"><circle cx="48" cy="164" r="5"/><circle cx="118" cy="168" r="4"/><circle cx="216" cy="168" r="4"/><circle cx="298" cy="168" r="4"/><circle cx="388" cy="168" r="4"/><circle cx="470" cy="168" r="4"/></g>
+    </g>
+  </symbol>
+  <!-- pacchi regalo, anelli e trottola -->
+  <symbol id="s-pacchi" viewBox="0 0 520 330">
+    <g filter="url(#mano)" stroke="#3b231b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M20 326V176h180v150z" fill="url(#bl)"/>
+      <path d="M96 176h28v150H96z" fill="#fbf7ef"/><path d="M20 236h180v26H20z" fill="#fbf7ef"/>
+      <path d="M46 176V74h130v102z" fill="url(#gi)"/><path d="M100 74h22v102h-22z" fill="url(#ro)"/>
+      <path d="M111 74C72 74 58 34 82 26s30 30 29 48zM111 74c39 0 53-40 29-48s-30 30-29 48z" fill="url(#ro)"/><path d="M111 74L88 104M111 74l24 30" fill="none"/>
+      <g><path d="M222 326q-10 0-10-10t10-10h132q10 0 10 10t-10 10z" fill="url(#lg)"/>
+      <path d="M282 306V112h12v194z" fill="url(#lg)"/>
+      <rect x="222" y="268" width="132" height="38" rx="19" fill="url(#bl)"/><rect x="233" y="230" width="110" height="38" rx="19" fill="url(#ve)"/><rect x="243" y="192" width="90" height="38" rx="19" fill="url(#gi)"/><rect x="253" y="154" width="70" height="38" rx="19" fill="url(#ro)"/><circle cx="288" cy="126" r="25" fill="url(#bl)"/></g>
+      <g transform="rotate(10 440 326)"><path d="M434 238v-48h14v48z" fill="url(#lg)"/><circle cx="441" cy="184" r="10" fill="url(#ro)"/>
+      <path d="M376 258q64-46 130 0-14 40-65 68-52-28-65-68z" fill="url(#ro)"/><path d="M376 258q64 26 130 0-4 12-12 24-54 18-106 0-8-12-12-24z" fill="#fbf7ef"/><path d="M400 296q41 12 82 0-16 18-41 30-25-12-41-30z" fill="url(#bl)"/></g>
+    </g>
+  </symbol>
+  <symbol id="i-tel" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.500 1.500a12 12 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M3 21l1.600-5A9 9 0 1 1 8 19.400zM9 8.500c0 4 2.500 6.500 6.500 6.500l.8-1.800-2-1.200-1 1c-1.200-.5-1.800-1.100-2.300-2.300l1-1-1.200-2z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.200"/><path d="M17 7h.01"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.500"/><path d="M12 21v-9.500a2.500 2.500 0 0 1 3-2.500M9.500 13H15"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.500s7-6.500 7-12a7 7 0 0 0-14 0c0 5.500 7 12 7 12z"/><circle cx="12" cy="9.500" r="2.500"/></symbol>
+  <symbol id="i-cesto" viewBox="0 0 24 24"><path d="M3 10h18l-2 10H5zM8 10l3-6M16 10l-3-6M9.500 13.500v3M14.500 13.500v3"/></symbol>
+</svg>
+
+<header>
+  <div class="in">
+    <a class="marchio" href="#inizio"><img src="assets/rana.webp" alt="" width="420" height="442"><span>De Angelis Giocattoli</span></a>
+    <button class="tasto" id="apri-carrello" aria-haspopup="dialog"><svg class="i" aria-hidden="true"><use href="#i-cesto"/></svg><span class="p">Carrello</span><span aria-hidden="true">0</span></button>
+    <nav class="menu" aria-label="Menu principale">
+      <button class="tasto" id="apri-menu" aria-expanded="false" aria-controls="tendina">Menu <svg class="i giu" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+      <ul class="tendina" id="tendina" hidden>
+        <li><a href="#inizio">Inizio</a></li>
+        <li><a href="#chi-siamo">Chi siamo</a></li>
+        <li><a href="#catalogo">Catalogo</a></li>
+        <li><a href="#orari">Orari</a></li>
+        <li><a href="#dove-siamo">Dove ci troviamo</a></li>
+        <li><a href="#contatti">Contatti</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="home">
+  <section class="apri" id="inizio">
+    <div class="in">
+      <div class="sx">
+        <div class="testo">
+          <h1>Giocattoli nel borgo</h1>
+          <p>Un negozio di quartiere a Torino, dal 1960. Giochi per bambine e bambini di tutte le età.</p>
+          <div class="riga"><a class="btn" href="#catalogo">Vai al catalogo</a><a class="btn b" href="#dove-siamo">Vieni a trovarci</a></div>
+        </div>
+        <svg class="giochi" viewBox="0 0 520 190" aria-hidden="true"><use href="#s-treno"/></svg>
+      </div>
+      <img class="insegna" src="assets/insegna.webp" width="1300" height="1232" alt="Il logo: una rana con il basco e il papillon, seduta su un muretto con l'insegna De Angelis, dal 1960, tiene un palloncino a forma di stella">
+    </div>
+    <div class="mensola"></div>
+  </section>
+
+  <section class="chi" id="chi-siamo">
+    <div class="in">
+      <div class="volo" aria-hidden="true">
+        <img src="assets/stella.webp" alt="" width="465" height="495">
+        <svg viewBox="0 0 120 260" fill="none" stroke="#7a5640" stroke-width="2.500" stroke-linecap="round"><path d="M62 0C40 50 96 90 62 140S30 210 74 256"/></svg>
+      </div>
+      <div>
+        <h2>Ci sono giochi che durano un pomeriggio e giochi che restano nei ricordi. Noi cerchiamo i secondi.</h2>
+        <p>De Angelis Giocattoli è un negozio di quartiere in via Balme, nel cuore di Borgo Campidoglio, a Torino. Qui trovi giochi per bambine e bambini di tutte le età: idee originali, proposte educative e marchi diversi dal solito.</p>
+        <p>Ogni giocattolo entra in negozio perché lo abbiamo scelto. Guardiamo alla qualità, alla sicurezza e alla sostenibilità, e ci chiediamo sempre se farà venire voglia di inventare, scoprire e giocare insieme.</p>
+        <div class="regalo">
+          <p>Cerchi un regalo e non sai da dove partire? Raccontaci chi lo riceverà: quanti anni ha, cosa lo incuriosisce, cosa lo fa ridere. Al resto pensiamo insieme, con calma e senza fretta.</p>
+          <a class="btn" target="_blank" rel="noopener" href="https://wa.me/393291510985?text=Ciao!%20Cerco%20un%20regalo%20e%20vorrei%20un%20consiglio."><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Raccontacelo su WhatsApp</a>
+        </div>
+        <p class="ult">Passa a trovarci: siamo in <a href="#dove-siamo">via Balme 11/c, Torino</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cat" aria-labelledby="t-cat">
+    <div class="in">
+      <div class="t">
+        <h2 id="t-cat">Il catalogo arriverà presto</h2>
+        <p>Stiamo preparando gli scaffali anche qui.</p>
+        <a class="btn" href="#catalogo">Apri il catalogo</a>
+      </div>
+      <svg viewBox="0 0 520 330" aria-hidden="true"><use href="#s-pacchi"/></svg>
+    </div>
+    <div class="mensola"></div>
+  </section>
+
+  <section class="orari" id="orari">
+    <div class="in">
+      <div><h2>Orari del negozio</h2><p>Il lunedì apriamo solo il pomeriggio, la domenica riposiamo.</p></div>
+      <dl class="tavola" id="tavola">
+        <div data-g="1"><dt>Lunedì</dt><dd></dd><dd>15:30 - 19:00</dd></div>
+        <div data-g="2"><dt>Martedì</dt><dd>09:30 - 13:00</dd><dd>15:30 - 19:00</dd></div>
+        <div data-g="3"><dt>Mercoledì</dt><dd>09:30 - 13:00</dd><dd>15:30 - 19:00</dd></div>
+        <div data-g="4"><dt>Giovedì</dt><dd>09:30 - 13:00</dd><dd>15:30 - 19:00</dd></div>
+        <div data-g="5"><dt>Venerdì</dt><dd>09:30 - 13:00</dd><dd>15:30 - 19:00</dd></div>
+        <div data-g="6"><dt>Sabato</dt><dd>10:00 - 13:00</dd><dd>16:00 - 19:00</dd></div>
+        <div data-g="0"><dt>Domenica</dt><dd></dd><dd>Chiuso</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="dove" id="dove-siamo">
+    <div class="in">
+      <div><h2>Dove ci troviamo</h2><address>Via Balme, 11/c<br>10143 Torino TO</address></div>
+      <div class="riga">
+        <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=De%20Angelis%20Giocattoli%2C%20Via%20Balme%2011%2Fc%2C%2010143%20Torino%20TO"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Apri in Google Maps</a>
+        <a class="btn b" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Via%20Balme%2011%2Fc%2C%2010143%20Torino%20TO">Indicazioni stradali</a>
+      </div>
+    </div>
+    <div class="vie"><svg id="vie" viewBox="0 0 1400 380" aria-hidden="true"></svg></div>
+  </section>
+
+  <section class="con" id="contatti">
+    <div class="in">
+      <h2>Contatti</h2>
+      <p>Una telefonata, un messaggio o una visita: scegli tu.</p>
+      <ul class="voci">
+        <li><a href="tel:+393291510985"><svg class="i" aria-hidden="true"><use href="#i-tel"/></svg><b>Telefono</b>329 151 0985</a></li>
+        <li><a target="_blank" rel="noopener" href="https://wa.me/393291510985"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg><b>WhatsApp</b>329 151 0985</a></li>
+        <li><a target="_blank" rel="noopener" href="https://www.instagram.com/de_angelis_torino?bqrl=MndqbWE1dXAwdnkz"><svg class="i" aria-hidden="true"><use href="#i-ig"/></svg><b>Instagram</b>@de_angelis_torino</a></li>
+        <li><a target="_blank" rel="noopener" href="https://www.facebook.com/share/1KC6NqyHBG/?mibextid=wwXIfr"><svg class="i" aria-hidden="true"><use href="#i-fb"/></svg><b>Facebook</b>De Angelis Giocattoli</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<main id="pagina-catalogo" hidden>
+  <section class="pag">
+    <div class="t">
+      <h1 tabindex="-1" id="titolo-catalogo">Il catalogo arriverà presto</h1>
+      <p>Nel frattempo i giochi ti aspettano in negozio, in via Balme 11/c. Se cerchi qualcosa di preciso, scrivici.</p>
+      <div class="riga"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/393291510985?text=Ciao!%20Vorrei%20sapere%20se%20avete%20un%20gioco."><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Chiedi su WhatsApp</a><a class="btn b" href="#inizio">Torna all'inizio</a></div>
+    </div>
+    <div>
+      <div class="in scaffale" aria-hidden="true">
+        <svg viewBox="0 0 520 330"><use href="#s-pacchi"/></svg>
+        <svg viewBox="0 0 520 190"><use href="#s-treno"/></svg>
+      </div>
+      <div class="mensola"></div><div class="sotto"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="in">
+    <div><b>De Angelis Giocattoli</b>Via Balme 11/c, 10143 Torino TO</div>
+    <nav aria-label="Piè di pagina"><a href="#chi-siamo">Chi siamo</a><a href="#catalogo">Catalogo</a><a href="#orari">Orari</a><a href="#dove-siamo">Dove ci troviamo</a><a href="#contatti">Contatti</a></nav>
+  </div>
+</footer>
+
+<dialog id="carrello" aria-labelledby="t-car">
+  <div>
+    <div class="testa"><h2 id="t-car">Carrello</h2><button class="chiudi" id="chiudi-carrello" aria-label="Chiudi il carrello"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="vuoto">
+      <svg viewBox="0 0 200 150" aria-hidden="true"><g filter="url(#mano)" stroke="#3b231b" stroke-width="3" stroke-linejoin="round"><path d="M40 66Q100-44 160 66" fill="none" stroke-width="7"/><path d="M22 66h156l-18 78H40z" fill="url(#lg)"/><path d="M27 88h146M33 110h134M37 128h126M62 66l8 78M100 66v78M138 66l-8 78" fill="none" stroke="#94683f" stroke-width="2"/><path d="M14 56h172v16H14z" fill="url(#ro)"/></g></svg>
+      <p>Il carrello è ancora vuoto.<br>Il catalogo arriverà presto.</p>
+      <a class="btn" href="#catalogo">Vai al catalogo</a>
+    </div>
+  </div>
+</dialog>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+
+  // Oggi, secondo l'ora di Torino
+  const giorno = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Rome' })).getDay();
+  const riga = document.querySelector(`#tavola [data-g="${giorno}"]`);
+  riga.classList.add('oggi');
+  riga.querySelector('dt').insertAdjacentHTML('beforeend', '<small>oggi</small>');
+
+  // La via del borgo: [larghezza, altezza, facciata, tetto, finestre per piano, piani]
+  const case_ = [
+    [170, 215, '#f0cfc0', '#a85f4c', 2, 2], [140, 165, '#f6e6bd', '#8a5a48', 2, 1], [185, 240, '#c3dbe0', '#a85f4c', 3, 2],
+    [330, 262, '#fbf1e2', '#a85f4c', 4, 2, 1],
+    [150, 190, '#eac2b1', '#8a5a48', 2, 1], [190, 228, '#e4ecd2', '#a85f4c', 3, 2], [150, 172, '#f3e0b0', '#8a5a48', 2, 1], [130, 220, '#c3dbe0', '#a85f4c', 2, 2]
+  ];
+  const T = 340; let x = -22, s = '';
+  const finestra = (x, y) => `<path d="M${x} ${y + 42}V${y}h26v42z" fill="#7fa9b5"/><path d="M${x + 13} ${y}v42M${x} ${y + 18}h26" stroke-width="1.500"/><path d="M${x - 11} ${y}h10v42h-10zM${x + 27} ${y}h10v42h-10z" fill="#8fae78"/><path d="M${x - 8} ${y + 46}h42"/>`;
+  for (const [w, h, f, t, n, p, bottega] of case_) {
+    const y = T - h;
+    s += `<path d="M${x} ${T}V${y}h${w}v${h}z" fill="${f}"/><path d="M${x + w - 16} ${T}V${y}h16v${h}z" fill="#3b231b18" stroke="none"/><path d="M${x + w * .7} ${y - 22}v-34h20v34z" fill="#c98f7a"/><path d="M${x - 8} ${y}l22-34h${w - 28}l22 34z" fill="${t}"/>`;
+    for (let r = 0; r < p; r++) for (let i = 0; i < n; i++) s += finestra(x + (i + .5) * w / n - 13, y + 16 + r * (bottega ? 58 : 64));
+    if (bottega) {
+      s += `<path d="M${x + 24} ${T}v-98h${w - 48}v98z" fill="#28606f"/>
+        <path d="M${x + 36} ${T - 14}v-66h150v66z" fill="#fdf0c8"/><path d="M${x + 206} ${T}v-80h54v80z" fill="#d8b185"/><path d="M${x + 214} ${T - 34}v-38h38v38z" fill="#fdf0c8"/>
+        <svg x="${x + 42}" y="${T - 66}" width="138" height="52" viewBox="0 0 520 190"><use href="#s-treno"/></svg>
+        <text x="${x + 281}" y="${T - 42}" text-anchor="middle" font-size="17" font-weight="700" fill="#fff" stroke="none">11/c</text>
+        <path class="tenda" d="M${x + 18} ${T - 112}h${w - 36}l10 26h-${w - 16}z" fill="#eac2b1"/>`;
+      for (let i = 0; i < 7; i++) s += `<path d="M${x + 8 + i * 44.9} ${T - 86}q22 22 44.900 0z" fill="${i % 2 ? '#fbf7ef' : '#eac2b1'}"/>`;
+      s += `<path d="M${x + 52} ${T - 139}h${w - 104}v27h-${w - 104}z" fill="#fbf7ef"/><text x="${x + w / 2}" y="${T - 119}" text-anchor="middle" font-family="Elsie Swash Caps,Georgia,serif" font-size="20" fill="#3b231b" stroke="none">De Angelis Giocattoli</text>`;
+    } else s += `<path d="M${x + w / 2 - 17} ${T}v-52q17-18 34 0v52z" fill="#94683f"/><circle cx="${x + w / 2 + 9}" cy="${T - 26}" r="2" fill="#3b231b"/>`;
+    x += w;
+  }
+  $('vie').innerHTML = `<g stroke="#3b231b" stroke-width="2" stroke-linejoin="round" fill="none">${s}</g><path d="M0 ${T}h1400v40H0z" fill="#d9c7b2"/><path d="M0 ${T}h1400M0 ${T + 13}h1400" stroke="#3b231b" stroke-width="2"/>`;
+
+  // Menu a tendina
+  const bm = $('apri-menu'), td = $('tendina');
+  const menu = aperto => { td.hidden = !aperto; bm.setAttribute('aria-expanded', aperto); };
+  bm.addEventListener('click', () => menu(td.hidden));
+  document.addEventListener('click', e => { if (!e.target.closest('.menu') || e.target.closest('.tendina a')) menu(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !td.hidden) { menu(false); bm.focus(); } });
+  document.querySelector('.menu').addEventListener('focusout', e => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) menu(false); });
+
+  // Carrello
+  const car = $('carrello');
+  $('apri-carrello').addEventListener('click', () => car.showModal());
+  $('chiudi-carrello').addEventListener('click', () => car.close());
+  car.addEventListener('click', e => { if (e.target === car || e.target.closest('a')) car.close(); });
+
+  // Due pagine: la home e il catalogo (#catalogo)
+  const mostra = nome => {
+    const cat = nome === 'catalogo', cambia = $('home').hidden !== cat;
+    $('home').hidden = cat; $('pagina-catalogo').hidden = !cat;
+    td.querySelectorAll('a').forEach(a => a.hash === '#' + (nome || 'inizio') ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+    const modo = cambia ? 'instant' : 'auto';
+    if (cat || !nome || nome === 'inizio') scrollTo({ top: 0, behavior: modo });
+    else $(nome)?.scrollIntoView({ behavior: modo });
+  };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    const nome = a.hash.slice(1);
+    if (location.hash === a.hash) mostra(nome); else location.hash = nome;
+  });
+  addEventListener('hashchange', () => mostra(location.hash.slice(1)));
+  if (location.hash) mostra(location.hash.slice(1));
+}
+</script>
+</body>
+</html>
