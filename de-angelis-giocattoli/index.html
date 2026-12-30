@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>De Angelis Giocattoli</title>
-<meta name="claude:search" content="Sito vetrina ed e-commerce (solo interfaccia) di De Angelis Giocattoli, negozio di giochi in via Balme a Torino. Pagina unica con menu a tendina, chi siamo, orari, mappa e contatti, più la pagina del catalogo in arrivo e un carrello. Stile retrò e poetico: colori pastello, mensole di legno, la rana del logo, trenino, palloncino e giostrina animati.">
+<meta name="claude:search" content="Sito vetrina ed e-commerce (solo interfaccia) di De Angelis Giocattoli, negozio di giochi in via Balme a Torino. Pagina unica con menu a tendina, chi siamo, orari, mappa e contatti, foto della vetrina, più la pagina del catalogo in arrivo e un carrello. Stile retrò e poetico: colori pastello, mensole di legno, la rana del logo, trenino, palloncino e giostrina animati.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital@1&family=Alegreya+Sans:wght@400;500;700&family=Elsie+Swash+Caps:wght@400;900&display=swap">
 <style>
@@ -187,6 +187,18 @@ dialog h2{font-size:32px}
 .voci .i{margin-top:6px}
 .voci a:focus-visible{outline-offset:-6px}
 
+.foto{background:#f3e0b0}
+.foto .filo{margin-bottom:-12px}
+.foto ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);list-style:none;margin:0;padding:0}
+.foto li{position:relative;transform-origin:50% 0;animation:vento2 5s ease-in-out infinite alternate}
+.foto li:nth-child(2){margin-top:16px;animation-delay:-2.600s}.foto li:nth-child(3){animation-delay:-1.300s}
+.foto li::before{content:"";position:absolute;z-index:1;left:50%;top:-16px;width:15px;height:46px;translate:-50%;border:1.500px solid #5a392c;border-radius:4px 4px 6px 6px;background:linear-gradient(#0000 40%,#5a392c 40% 46%,#0000 46%),linear-gradient(90deg,#e6c59b 46%,#94683f 46% 54%,#d8b185 54%)}
+.foto figure{margin:0;padding:12px 12px 0;background:#fffaf2;border-radius:3px;box-shadow:0 12px 22px -12px #3b231b99;transition:scale .300s}
+.foto li:hover figure{scale:1.03}
+.foto img{width:100%;filter:sepia(.14)}
+.foto figcaption{padding:12px 4px 16px;text-align:center;font:italic 19px/1.3 "Alegreya","Palatino Linotype",Georgia,serif}
+.firma{margin:30px 0 0;font-size:16px}
+
 /* movimento */
 .ruota,.fumo,.anello,.fiocco,.trottola{transform-box:fill-box;transform-origin:50% 50%}
 .fumo{animation:fumo 3.900s ease-out infinite}
@@ -228,6 +240,7 @@ main:not([hidden]){animation:pagina .450s ease-out}
 }
 @media(max-width:680px){
   .apri .in,.chi .in,.cat .in{grid-template-columns:minmax(0,1fr)}
+  .foto ul{grid-template-columns:minmax(0,1fr);gap:38px;max-width:340px;margin-inline:auto}.foto li:nth-child(2){margin-top:0}
   .apri .giochi{display:none}.regalo p{font-size:19px}.bollo{width:70px;margin-left:14px}.bollo svg,.nube.due{display:none}.viaggio{width:50px;bottom:185px}.dove .in{margin-bottom:64px}.voci li a{min-height:200px}.voci li a>*{margin-inline:0}
   .testo{text-align:center}.testo p{margin:12px auto 20px}.testo .riga{justify-content:center}
   .volo{position:relative;top:0}.volo img{width:200px}.volo svg{width:66px;margin-top:-46px;margin-left:-36px}
@@ -307,6 +320,7 @@ main:not([hidden]){animation:pagina .450s ease-out}
       <ul class="tendina" id="tendina" hidden>
         <li><a href="#inizio">Inizio</a></li>
         <li><a href="#chi-siamo">Chi siamo</a></li>
+        <li><a href="#vetrina">In vetrina</a></li>
         <li><a href="#catalogo">Catalogo</a></li>
         <li><a href="#orari">Orari</a></li>
         <li><a href="#dove-siamo">Dove ci troviamo</a></li>
@@ -356,6 +370,19 @@ main:not([hidden]){animation:pagina .450s ease-out}
         </div>
         <p class="ult">Passa a trovarci: siamo in <a href="#dove-siamo">via Balme 11/c, Torino</a>.</p>
       </div>
+    </div>
+  </section>
+
+  <section class="foto" id="vetrina">
+    <div class="in">
+      <h2>In vetrina</h2>
+      <svg class="filo" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4Q500 62 1000 4" fill="none" stroke="#7a5640" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>
+      <ul>
+        <li><figure><img src="assets/vetrina-pupazzi.webp" width="715" height="643" loading="lazy" alt="Due pupazzi di stoffa e un bavaglino con un riccio, appesi a un ramo bianco in vetrina"><figcaption>I pupazzi di stoffa appesi al ramo</figcaption></figure></li>
+        <li><figure><img src="assets/vetrina-legno.webp" width="715" height="643" loading="lazy" alt="Un cagnolino di peluche in una casetta di legno, con foglie autunnali appese a un filo"><figcaption>Il cagnolino sotto il tetto di legno</figcaption></figure></li>
+        <li><figure><img src="assets/vetrina-autunno.webp" width="715" height="643" loading="lazy" alt="Funghi di stoffa a pois, piccole zucche e un gattino di peluche in vetrina"><figcaption>Funghi, zucche e un gattino</figcaption></figure></li>
+      </ul>
+      <p class="firma">Autunno in via Balme. Foto di Simo &amp; Cate, da Google Maps.</p>
     </div>
   </section>
 
